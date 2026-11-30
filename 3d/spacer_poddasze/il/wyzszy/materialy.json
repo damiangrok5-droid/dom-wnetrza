@@ -1,0 +1,81 @@
+{
+ "styl": "il",
+ "wariant": "wyzszy",
+ "pietro": "poddasze",
+ "lightmap": {
+  "url": "lightmap.webp",
+  "K": 13.827594150503174,
+  "K_bake": 9.777585591316232,
+  "ev": 0.5,
+  "gamma": 2.2,
+  "wb": [
+   0.917,
+   1.007,
+   1.178
+  ]
+ },
+ "uwaga": "mapa światła poddasza wypieczona dla wariantu wyzszy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
+ "zrodla": {
+  "podloga": "Panele winylowe Arbiton Amaron FORMA Amadora Graphite 5 mm / 0,55 mm (914×457)",
+  "sciana": "Farba Tikkurila Optiva Ceramic Super Matt [3] 9 l (baza A, do barwienia)"
+ },
+ "sloty": {
+  "podloga": {
+   "map": "podloga.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.7,
+   "normal": "podloga_n.webp",
+   "szorstkosc": 0.7,
+   "odbicia": 0.35
+  },
+  "fornir": {
+   "map": "fornir.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.83,
+   "normal": "fornir_n.webp",
+   "szorstkosc": 0.6,
+   "odbicia": 0.2
+  },
+  "sciana": {
+   "map": "sciana.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.92,
+   "odbicia": 0
+  },
+  "strop": {
+   "map": "strop.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.95,
+   "odbicia": 0
+  },
+  "len": {
+   "map": "len.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "czern": {
+   "kolor": "#151515",
+   "szorstkosc": 0.45,
+   "odbicia": 0.3
+  },
+  "tv": {
+   "kolor": "#0B0B0C",
+   "szorstkosc": 0.08,
+   "odbicia": 1
+  },
+  "ceramika": {
+   "kolor": "#9A9893",
+   "szorstkosc": 0.35,
+   "odbicia": 0.4
+  },
+  "biel_mebli": {
+   "kolor": "#ECE8E1",
+   "szorstkosc": 0.38,
+   "odbicia": 0.3
+  }
+ }
+}

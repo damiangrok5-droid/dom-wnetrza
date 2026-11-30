@@ -126,10 +126,12 @@ addEventListener('resize', fitStage);
 const hint = (t, ms = 6000) => { const h = $('#hint'); h.textContent = t; h.classList.remove('off'); clearTimeout(hint.t); hint.t = setTimeout(() => h.classList.add('off'), ms); };
 const showLoad = on => { $('#load').hidden = !on; };
 const S = () => st.m.style[st.styl];
-// F1e 27.10: piętra – parter (panoramy + spacer GLB) i poddasze (tylko panoramy); F() = manifest bieżącego piętra
+// F1e 27.10: piętra – parter i poddasze; F() = manifest bieżącego piętra (SP3 30.11: poddasze też ze spacerem GLB)
 const F = () => st.fl === 'poddasze' && st.m.poddasze ? st.m.poddasze : st.m;
 const PU = () => F().punkty;
 const W = () => st.fl === 'poddasze' ? st.m.poddasze?.style[st.styl]?.warianty[st.war] : S()?.warianty[st.war];
+const GLB = () => st.fl === 'poddasze' ? st.m.poddasze?.style[st.styl]?.glb : S()?.glb;   // SP3: GLB spaceru bieżącego piętra
+const KAP = () => (st.fl === 'poddasze' ? st.m.poddasze?.kapsula_cm : st.m.kapsula_cm) || null;   // SP3: [r, góra] kapsuły kolizji (poddasze: blokada pod skosem)
 
 async function init() {
   const [m, styles] = await Promise.all([fetch('data/spacer.json').then(r => r.json()), fetch('data/styles.json').then(r => r.json()).catch(() => [])]);
@@ -165,12 +167,12 @@ function buildControls() {
   $('#segRoom').onclick = e => { const b = e.target.closest('button'); if (!b) return; const p = Object.entries(PU()).find(([k, p]) => p.pokoj === b.dataset.r && (!W()?.pano || W().pano[k]))[0]; goPoint(p, null); };
   $('#segMode').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) setMode(b.dataset.m); };
   $('#segMode [data-m=walk]').disabled = !W()?.materialy;
-  $('#segMode [data-m=walk]').title = st.fl === 'poddasze' ? 'Spacer swobodny – na razie tylko parter' : '';
+  $('#segMode [data-m=walk]').title = W()?.materialy ? '' : 'Spacer swobodny – niedostępny w tym wariancie';
   $('#segMode [data-m=pano]').disabled = !Object.keys(W()?.pano || {}).length;
 }
 function syncRoomSeg() { const r = PU()[st.pt].pokoj; document.querySelectorAll('#segRoom button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); $('#where').textContent = PU()[st.pt].nazwa; }
 function syncUrl() { const u = new URL(location); u.search = new URLSearchParams({ styl: S().slug, war: st.war, ...(st.fl === 'poddasze' ? { pietro: 'poddasze' } : {}), punkt: st.pt, ...(st.mode === 'walk' ? { tryb: 'spacer' } : {}) }); history.replaceState(null, '', u); }
-// F1e: przełączenie piętra (poddasze: tylko 360°, więc tryb spaceru wraca do panoram)
+// F1e: przełączenie piętra (bez spaceru GLB w wariancie tryb spaceru wraca do panoram)
 async function setFloor(fl) {
   if (fl === 'poddasze' && !st.m.poddasze) return;
   st.fl = fl;
@@ -256,7 +258,7 @@ async function goPoint(pt, yaw) {
   if (st.mode !== 'walk') pt = panoPt(pt);
   if (yaw != null) st.yaw = yaw; else if (PU()[pt].yaw0 != null) st.yaw = PU()[pt].yaw0;
   st.pt = pt; syncRoomSeg(); syncUrl();
-  if (st.mode === 'walk') { walk?.teleport(st.m.punkty[pt].xy, st.yaw); return; }
+  if (st.mode === 'walk') { walk?.teleport(PU()[pt].xy, st.yaw); return; }
   if (!psv) return startPano();
   markers.clearMarkers(); showLoad(true); const seq = ++goSeq;
   // F1e: szybkie przełączanie (piętro/pokój/hotspot) przerywa poprzednie ładowanie -> PSV odrzuca obietnicę (WebKit: ProgressEvent);
@@ -271,9 +273,9 @@ async function goPoint(pt, yaw) {
 async function startWalk() {
   showLoad(true);
   try {
-    if (!walk) walk = await createWalk($('#walk'), $('#joy'), st.m, { onMove: (x, y, yaw) => { setMe(x, y, yaw); st.yaw = yaw; }, onPoint: k => { st.pt = k; syncRoomSeg(); } });
-    await walk.load(S().glb, W().materialy, st.m.tlo);
-    walk.teleport(st.m.punkty[st.pt].xy, st.yaw); walk.start();
+    if (!walk) walk = await createWalk($('#walk'), $('#joy'), st.m, { pts: () => PU(), onMove: (x, y, yaw) => { setMe(x, y, yaw); st.yaw = yaw; }, onPoint: k => { if (k === st.pt) return; st.pt = k; syncRoomSeg(); syncUrl(); } });
+    walk.stop(); await walk.load(GLB(), W().materialy, st.m.tlo, KAP());
+    walk.teleport(PU()[st.pt].xy, st.yaw); walk.start();
     hint(matchMedia('(pointer:coarse)').matches ? 'Lewy dolny róg: joystick (chodzenie). Reszta ekranu: przeciągnij, aby się rozejrzeć.' : 'WASD / strzałki – chodzenie, przeciągnij myszą – rozglądanie (kliknij, aby zablokować kursor; Esc zwalnia).', 9000);
   } catch (e) { console.error(e); hint('Nie udało się uruchomić spaceru 3D na tym urządzeniu (WebGL). Użyj trybu 360°.', 12000); setMode('pano'); }
   finally { showLoad(false); }
@@ -309,7 +311,7 @@ async function createWalk(host, joyEl, M, cb) {
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(72, 1, 0.05, 200); cam.rotation.order = 'YXZ';
-  const EYE = (M.oko_cm || 160) / 100, R = 0.22, LO = 0.25, HI = 1.55;
+  const EYE = (M.oko_cm || 160) / 100, LO = 0.25; let R = 0.22, HI = 1.55;   // SP3: R/HI z manifestu piętra (poddasze: góra kapsuły 162 cm → nie wejdziesz pod skos niższy niż ~1,6 m)
   const pos = new THREE.Vector3(10.4, 0, 6.9); let yaw = 0, pitch = 0;
   const keys = {}; const joy = { x: 0, y: 0 };
   let root = null, collider = null, running = false, raf = 0, curGlb = '', curMat = '', envTex = null, bgTex = null;
@@ -323,7 +325,8 @@ async function createWalk(host, joyEl, M, cb) {
   function resize() { const w = host.clientWidth || 1, h = host.clientHeight || 1; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = vfovFor(w, h);   /* F12: FOV poziomy ≤ 65° (było 72° pionowo ≈ 104° poziomo na 16:9) */ cam.updateProjectionMatrix(); }
   resize();
 
-  async function load(glbUrl, matUrl, tloUrl) {
+  async function load(glbUrl, matUrl, tloUrl, kap) {
+    R = kap ? kap[0] / 100 : 0.22; HI = kap ? kap[1] / 100 : 1.55;
     if (glbUrl === curGlb && matUrl === curMat) return;
     if (!bgTex) {
       bgTex = await tex(tloUrl, true, false); bgTex.flipY = true; bgTex.needsUpdate = true; bgTex.mapping = THREE.EquirectangularReflectionMapping;
@@ -356,7 +359,8 @@ async function createWalk(host, joyEl, M, cb) {
       if (cache[slot]) return cache[slot];
       const d = mj.sloty[slot] || { kolor: '#d8d2c8', szorstkosc: .8 };
       let m;
-      if (slot === 'szklo') m = new THREE.MeshBasicMaterial({ color: 0xe8f2f4, transparent: true, opacity: 0.1, depthWrite: false, envMap: envTex, reflectivity: 0.15 });
+      if (slot === 'kolizja') m = new THREE.MeshBasicMaterial({ visible: false });   // SP3: niewidoczna bryła kolizji (otwór schodowy poddasza)
+      else if (slot === 'szklo') m = new THREE.MeshBasicMaterial({ color: 0xe8f2f4, transparent: true, opacity: 0.1, depthWrite: false, envMap: envTex, reflectivity: 0.15 });
       else if (slot === 'ogien') m = new THREE.MeshBasicMaterial({ color: 0xff8a3a });
       else {
         m = new THREE.MeshStandardMaterial({ color: new THREE.Color(d.kolor || '#ffffff'), roughness: d.szorstkosc ?? .8, metalness: 0, lightMap: LM, lightMapIntensity: K * Math.PI * (slot === 'rattan' ? 0.3 : 1) }); // klosze rattanowe: żarówka w środku prześwietla mapę
@@ -424,11 +428,11 @@ async function createWalk(host, joyEl, M, cb) {
     cam.position.set(pos.x, EYE, pos.z); cam.rotation.set(pitch, -yaw - Math.PI / 2, 0);
     renderer.render(scene, cam);
     cb.onMove?.(pos.x * 100, pos.z * 100, yaw);
-    let best = '', bd = 1e9; for (const [k, p] of Object.entries(M.punkty)) { const d = Math.hypot(p.xy[0] - pos.x * 100, p.xy[1] - pos.z * 100); if (d < bd) { bd = d; best = k; } }
+    let best = '', bd = 1e9; for (const [k, p] of Object.entries(cb.pts ? cb.pts() : M.punkty)) { const d = Math.hypot(p.xy[0] - pos.x * 100, p.xy[1] - pos.z * 100); if (d < bd) { bd = d; best = k; } }
     if (best !== lastPt) { lastPt = best; cb.onPoint?.(best); }
   }
   return {
-    load: (glb, mat, tlo) => load(glb, mat, tlo),
+    load: (glb, mat, tlo, kap) => load(glb, mat, tlo, kap),
     teleport(xy, y) { pos.set(xy[0] / 100, 0, xy[1] / 100); if (y != null) yaw = y; pitch = 0; if (collider) collide(pos); },
     start() { if (running) return; running = true; resize(); clock.getDelta(); frame(); },
     stop() { running = false; cancelAnimationFrame(raf); if (document.pointerLockElement) document.exitPointerLock(); },

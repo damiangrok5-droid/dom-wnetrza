@@ -1,0 +1,81 @@
+{
+ "styl": "cm",
+ "wariant": "podstawowy",
+ "pietro": "poddasze",
+ "lightmap": {
+  "url": "lightmap.webp",
+  "K": 14.026765254788714,
+  "K_bake": 9.91842082977295,
+  "ev": 0.5,
+  "gamma": 2.2,
+  "wb": [
+   0.907,
+   1.01,
+   1.176
+  ]
+ },
+ "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
+ "zrodla": {
+  "podloga": "Deska podłogowa fornirowana lakierowana Zip Podłoga Beskidzka Dąb Natura 1,52 m2",
+  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l"
+ },
+ "sloty": {
+  "podloga": {
+   "map": "podloga.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.7,
+   "normal": "podloga_n.webp",
+   "szorstkosc": 0.45,
+   "odbicia": 0.35
+  },
+  "fornir": {
+   "map": "fornir.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.83,
+   "normal": "fornir_n.webp",
+   "szorstkosc": 0.6,
+   "odbicia": 0.2
+  },
+  "sciana": {
+   "map": "sciana.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.92,
+   "odbicia": 0
+  },
+  "strop": {
+   "map": "strop.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.95,
+   "odbicia": 0
+  },
+  "len": {
+   "map": "len.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "czern": {
+   "kolor": "#2B2724",
+   "szorstkosc": 0.45,
+   "odbicia": 0.3
+  },
+  "tv": {
+   "kolor": "#0B0B0C",
+   "szorstkosc": 0.08,
+   "odbicia": 1
+  },
+  "ceramika": {
+   "kolor": "#A89A8A",
+   "szorstkosc": 0.35,
+   "odbicia": 0.4
+  },
+  "biel_mebli": {
+   "kolor": "#F5F1EA",
+   "szorstkosc": 0.38,
+   "odbicia": 0.3
+  }
+ }
+}

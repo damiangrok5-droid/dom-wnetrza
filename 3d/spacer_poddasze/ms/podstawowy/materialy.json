@@ -1,0 +1,180 @@
+{
+ "styl": "ms",
+ "wariant": "podstawowy",
+ "pietro": "poddasze",
+ "lightmap": {
+  "url": "lightmap.webp",
+  "K": 13.741189824275994,
+  "K_bake": 9.716488506317138,
+  "ev": 0.5,
+  "gamma": 2.2,
+  "wb": [
+   0.922,
+   1.003,
+   1.205
+  ]
+ },
+ "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
+ "zrodla": {
+  "podloga": "Barlinek Dąb Country jodełka (1/02 + 1/03) – pozostałe pokoje: deska prosta jak w MO",
+  "trawertyn": "Gres Trawertyn classic 60 x 120 cm 1,44 m2",
+  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l",
+  "boucle": "Narożnik OVOLI 260×160 cm kremowy, L-kształtny bouclé (z funkcją spania i pojemnikiem)",
+  "dywan": "IKEA LOHALS dywan tkany płasko, naturalny 200×300",
+  "firanka": "SILVERLÖNN Firanki, 2 szt. - beżowy/na taśmie 145x300 cm"
+ },
+ "sloty": {
+  "podloga": {
+   "map": "podloga.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.7,
+   "normal": "podloga_n.webp",
+   "szorstkosc": 0.55,
+   "odbicia": 0.35
+  },
+  "fornir": {
+   "map": "fornir.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.83,
+   "normal": "fornir_n.webp",
+   "szorstkosc": 0.6,
+   "odbicia": 0.2
+  },
+  "sciana": {
+   "map": "sciana.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.92,
+   "odbicia": 0
+  },
+  "strop": {
+   "map": "strop.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.95,
+   "odbicia": 0
+  },
+  "boucle": {
+   "map": "boucle.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.35,
+   "normal": "boucle_n.webp",
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "len": {
+   "map": "len.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "pled": {
+   "map": "pled.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "rattan": {
+   "map": "rattan.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.12,
+   "szorstkosc": 0.8,
+   "odbicia": 0
+  },
+  "trawertyn": {
+   "map": "trawertyn.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.4,
+   "normal": "trawertyn_n.webp",
+   "szorstkosc": 0.6,
+   "odbicia": 0.25
+  },
+  "lamele": {
+   "map": "lamele.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.83,
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "dywan": {
+   "map": "dywan.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.6,
+   "normal": "dywan_n.webp",
+   "szorstkosc": 1.0,
+   "odbicia": 0
+  },
+  "czern": {
+   "kolor": "#1E1E1E",
+   "szorstkosc": 0.45,
+   "odbicia": 0.3
+  },
+  "tv": {
+   "kolor": "#0B0B0C",
+   "szorstkosc": 0.08,
+   "odbicia": 1
+  },
+  "ceramika": {
+   "kolor": "#D9C7AE",
+   "szorstkosc": 0.35,
+   "odbicia": 0.4
+  },
+  "lisc": {
+   "kolor": "#3F6B3A",
+   "szorstkosc": 0.45,
+   "odbicia": 0
+  },
+  "biel_mebli": {
+   "kolor": "#F1ECE3",
+   "szorstkosc": 0.38,
+   "odbicia": 0.3
+  },
+  "glina": {
+   "kolor": "#B9805E",
+   "szorstkosc": 0.7,
+   "odbicia": 0
+  },
+  "ciemny": {
+   "kolor": "#2A211C",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "taupe": {
+   "kolor": "#9D8E80",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "led": {
+   "kolor": "#FFC889",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "zloto": {
+   "kolor": "#B8925A",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "biel_cer": {
+   "kolor": "#F2EFE9",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "czerw": {
+   "kolor": "#7E2420",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "antracyt": {
+   "kolor": "#3B3B3E",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "firanka": {
+   "kolor": "#E9E2D6",
+   "szorstkosc": 0.95,
+   "odbicia": 0
+  }
+ }
+}
