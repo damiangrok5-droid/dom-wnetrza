@@ -12,16 +12,6 @@
   ]
  },
  "uwaga": "mapa światła wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu)",
- "zrodla": {
-  "podloga": "Panel winylowy GoodHome SPC white Concrete 2,402 m2",
-  "trawertyn": "Gres Caprano 60 x 120 cm grey 1,44 m2",
-  "sciana": "Farba Dulux Twoja biel kryjąca 9 l",
-  "kwarc": "Gres Design – blat granitowy Nero Assoluto / Black Pearl 2 cm (za mb)",
-  "front_kuchni": "zabudowa na wymiar – fronty lakierowane/laminowane (zakres z listy podstawowej): 7,36 mb (blat pod oknem 3,19 + słupki 1,52 + półwysep 1,98 + panele przy spiżarni 0,67) × 4 900–7 750 zł/mb; front drzwi ukrytych spiżarni lakierowany w kolorze frontów",
-  "klamki": "Klamka drzwiowa Verso Qubik kwadratowy szyld czarna",
-  "boucle": "VECTOR Narożnik rozkładany, regulowane zagłówki, koniakowy",
-  "dywan": "STOENSE Dywan z krótkim włosiem - kremowy 200x300 cm"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

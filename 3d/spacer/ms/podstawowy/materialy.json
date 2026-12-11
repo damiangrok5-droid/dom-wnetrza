@@ -12,17 +12,6 @@
   ]
  },
  "uwaga": "mapa światła wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu)",
- "zrodla": {
-  "podloga": "Barlinek Dąb Country jodełka (1/02 + 1/03) – pozostałe pokoje: deska prosta jak w MO",
-  "trawertyn": "Gres Trawertyn classic 60 x 120 cm 1,44 m2",
-  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l",
-  "kwarc": "Gres Design – blat z konglomeratu kwarcowego standard 2 cm (za mb)",
-  "front_kuchni": "Fronty MDF lakier mat taupe + fornir dąb (półwysep) – wg wyceny stolarza (SZACUNEK)",
-  "klamki": "Klamka drzwiowa Verso Qubik kwadratowy szyld czarna",
-  "boucle": "SÖDERHAMN Sofa 2-osobowa z szezlongiem - Fridtuna jasnobeżowy",
-  "dywan": "IKEA LOHALS dywan tkany płasko, naturalny 200×300",
-  "firanka": "SILVERLÖNN Firanki, 2 szt. - beżowy/na taśmie 145x300 cm"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

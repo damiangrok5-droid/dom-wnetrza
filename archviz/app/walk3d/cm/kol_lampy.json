@@ -1,0 +1,28 @@
+{
+ "_opis": "11.12 (AD): małe wolnostojące lampy podłogowe (rzut ≤50×50 cm) wyłączone z kolizji; wpisy = wynik audytu work/lamp_audit.py zweryfikowany ręcznie (rośliny pominięte). Format cm: środek x,y, rzut w×d, wysokość h.",
+ "parter": [
+  {
+   "x": 1262,
+   "y": 522,
+   "w": 40,
+   "d": 40,
+   "h": 150
+  }
+ ],
+ "poddasze": [
+  {
+   "x": 1088,
+   "y": 720,
+   "w": 36,
+   "d": 36,
+   "h": 143
+  },
+  {
+   "x": 1292,
+   "y": 720,
+   "w": 36,
+   "d": 36,
+   "h": 143
+  }
+ ]
+}

@@ -12,16 +12,6 @@
   ]
  },
  "uwaga": "mapa światła wypieczona dla wariantu wyzszy (Cycles, odbicia światła zależą od kolorów wariantu)",
- "zrodla": {
-  "podloga": "Panele winylowe Arbiton Amaron FORMA Amadora Graphite 5 mm / 0,55 mm (914×457)",
-  "trawertyn": "Gres Caprano 60 x 120 cm grey 1,44 m2",
-  "sciana": "Farba Tikkurila Optiva Ceramic Super Matt [3] 9 l (baza A, do barwienia)",
-  "kwarc": "Gres Design – blat ze spieku Laminam 12 mm (za mb)",
-  "front_kuchni": "zabudowa na wymiar – fronty z forniru dębowego naturalnego (olej/lakier mat): 7,36 mb (blat pod oknem 3,19 + słupki 1,52 + półwysep 1,98 + panele przy spiżarni 0,67) × średnia z widełek laczynasdrewno 7 300–11 300 i makpol 4 706–6 800 zł/mb; front drzwi ukrytych spiżarni w tym samym fornirze dębowym",
-  "klamki": "HOPPE Amsterdam – komplet klamek na rozecie, stal nierdzewna czarna matowa (cena wersji WC)",
-  "boucle": "VECTOR Narożnik rozkładany, regulowane zagłówki, koniakowy",
-  "dywan": "STOENSE Dywan z krótkim włosiem - kremowy 200x300 cm"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

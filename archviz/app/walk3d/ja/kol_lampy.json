@@ -1,0 +1,13 @@
+{
+ "_opis": "11.12 (AD, próg 55 cm): lampa parteru 54×49×151 wyłączona z kolizji (lista-backed)",
+ "parter": [
+  {
+   "x": 1078,
+   "y": 812,
+   "w": 54,
+   "d": 49,
+   "h": 151
+  }
+ ],
+ "poddasze": []
+}

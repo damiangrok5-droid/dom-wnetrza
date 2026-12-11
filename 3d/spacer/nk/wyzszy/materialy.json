@@ -12,16 +12,6 @@
   ]
  },
  "uwaga": "mapa światła wypieczona dla wariantu wyzszy (Cycles, odbicia światła zależą od kolorów wariantu)",
- "zrodla": {
-  "podloga": "Barlinek Deska podłogowa Jodła Dąb Vintage 1L 110x625",
-  "trawertyn": "Cerrad Calacatta White gres mat 120×120",
-  "sciana": "Farba Tikkurila Optiva Ceramic Super Matt [3] 9 l (baza A, do barwienia)",
-  "kwarc": "Gres Design – blat ze spieku Laminam 12 mm (za mb)",
-  "front_kuchni": "zabudowa na wymiar – fronty lakierowane MDF (bez zmian względem podstawy): 7,36 mb (blat pod oknem 3,19 + słupki 1,52 + półwysep 1,98 + panele przy spiżarni 0,67) × laczynasdrewno 5 300–8 700 / makpol 4 500–6 800 zł/mb (średnio 4 900–7 750); front drzwi spiżarni lakierowany w kolorze frontów",
-  "klamki": "Klamka na rozecie Kuchinox Kuba Rose złota",
-  "boucle": "LANDSKRONA Sofa 3-osobowa z szezlongiem - Gunnared ciemnoszary/drewno/czarny",
-  "dywan": "STOENSE Dywan z krótkim włosiem - kremowy 200x300 cm"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",
