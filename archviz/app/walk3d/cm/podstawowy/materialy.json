@@ -3,7 +3,7 @@
  "wariant": "podstawowy",
  "lightmap": {
   "url": "lightmap_v4.webp",
-  "K": 3.913438081741333,
+  "K": 3.7980575561523438,
   "gamma": 2.2,
   "wb": [
    0.907,
@@ -36,6 +36,21 @@
     ],
     "f": 20,
     "nazwa": "trim v4 auto 1/07"
+   },
+   {
+    "rect": [
+     192,
+     320,
+     349,
+     551
+    ],
+    "g": [
+     1.062,
+     1.25,
+     1.25
+    ],
+    "f": 20,
+    "nazwa": "trim v4 auto 1/08"
    }
   ]
  },
@@ -188,19 +203,19 @@
    "kolor": "#2C2B2E",
    "szorstkosc": 0.6
   },
-  "mat_04": {
+  "mat_07": {
    "kolor": "#1A1A1A",
    "szorstkosc": 0.6
   },
-  "mat_03": {
+  "mat_06": {
    "kolor": "#5D5D5F",
    "szorstkosc": 0.6
   },
-  "mat_05": {
+  "mat_08": {
    "kolor": "#292929",
    "szorstkosc": 0.6
   },
-  "mat_06": {
+  "mat_09": {
    "kolor": "#6D6E73",
    "szorstkosc": 0.6
   },

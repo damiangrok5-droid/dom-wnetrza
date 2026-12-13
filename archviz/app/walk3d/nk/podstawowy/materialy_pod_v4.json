@@ -1,0 +1,648 @@
+{
+ "styl": "nk",
+ "wariant": "podstawowy",
+ "lightmap": {
+  "url": "lightmap_pod_v4.webp",
+  "K": 8.751821517944336,
+  "gamma": 2.2,
+  "wb": [
+   0.902,
+   1.011,
+   1.177
+  ],
+  "url_8bit": "lightmap.webp",
+  "enc": "log",
+  "a0": 0.003,
+  "L": 5.812138499293826,
+  "tint": [
+   1.1,
+   1.0,
+   0.86
+  ],
+  "K_bez_lamp": 3.8940421743392024,
+  "url_log_bez_lamp": "lightmap_log.webp",
+  "gain_strefy": []
+ },
+ "uwaga": "mapa światła wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu)",
+ "sloty": {
+  "podloga": {
+   "map": "podloga.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.7,
+   "normal": "podloga_n.webp",
+   "szorstkosc": 0.5,
+   "odbicia": 0.35
+  },
+  "fornir": {
+   "map": "fornir.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 1.83,
+   "normal": "fornir_n.webp",
+   "szorstkosc": 0.6,
+   "odbicia": 0.2
+  },
+  "sciana": {
+   "map": "sciana.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "normal": "sciana_n.webp",
+   "szorstkosc": 0.92,
+   "odbicia": 0
+  },
+  "strop": {
+   "map": "strop.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.0,
+   "szorstkosc": 0.95,
+   "odbicia": 0
+  },
+  "boucle": {
+   "map": "boucle.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.35,
+   "normal": "boucle_n.webp",
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "len": {
+   "map": "len.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "pled": {
+   "map": "pled.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "rattan": {
+   "map": "rattan.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.12,
+   "szorstkosc": 0.8,
+   "odbicia": 0
+  },
+  "trawertyn": {
+   "map": "trawertyn_g.webp",
+   "normal": "trawertyn_g_n.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 2.4,
+   "szorstkosc": 0.35,
+   "odbicia": 0.25
+  },
+  "dywan": {
+   "map": "dywan.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": 0.35,
+   "normal": "dywan_n.webp",
+   "szorstkosc": 1.0,
+   "odbicia": 0
+  },
+  "czern": {
+   "kolor": "#222222",
+   "szorstkosc": 0.45,
+   "odbicia": 0.3
+  },
+  "braz": {
+   "kolor": "#B08D57",
+   "szorstkosc": 0.32,
+   "odbicia": 0.8
+  },
+  "kwarc": {
+   "kolor": "#EDEAE4",
+   "szorstkosc": 0.3,
+   "odbicia": 0.4
+  },
+  "tv": {
+   "kolor": "#0B0B0C",
+   "szorstkosc": 0.08,
+   "odbicia": 0.3
+  },
+  "ceramika": {
+   "kolor": "#D9D2C6",
+   "szorstkosc": 0.35,
+   "odbicia": 0.4
+  },
+  "lisc": {
+   "kolor": "#3F6B3A",
+   "szorstkosc": 0.45,
+   "odbicia": 0
+  },
+  "obraz_rama": {
+   "kolor": "#B08D57",
+   "szorstkosc": 0.6,
+   "odbicia": 0
+  },
+  "biel_mebli": {
+   "kolor": "#F6F3EE",
+   "szorstkosc": 0.38,
+   "odbicia": 0.3
+  },
+  "glina": {
+   "kolor": "#A3AE9A",
+   "szorstkosc": 0.7,
+   "odbicia": 0
+  },
+  "front_kuchni": {
+   "kolor": "#D9D2C6",
+   "szorstkosc": 0.6,
+   "odbicia": 0.3
+  },
+  "klamki": {
+   "kolor": "#C2A56B",
+   "szorstkosc": 0.3,
+   "odbicia": 0
+  },
+  "firanka": {
+   "kolor": "#EDE6DA",
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "klosz": {
+   "kolor": "#F3EEE6",
+   "szorstkosc": 1,
+   "odbicia": 0
+  },
+  "obraz": {
+   "map": "obraz.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": null,
+   "szorstkosc": 0.8,
+   "odbicia": 0
+  },
+  "nogi_01": {
+   "kolor": "#1E1E1E",
+   "szorstkosc": 0.6
+  },
+  "tkanina_01": {
+   "kolor": "#6A686B",
+   "szorstkosc": 0.6
+  },
+  "szew_01": {
+   "kolor": "#38363B",
+   "szorstkosc": 0.6
+  },
+  "mat_07": {
+   "kolor": "#292929",
+   "szorstkosc": 0.6
+  },
+  "mat_08": {
+   "kolor": "#6D6E73",
+   "szorstkosc": 0.6
+  },
+  "blat_01": {
+   "kolor": "#6A4A35",
+   "szorstkosc": 0.6
+  },
+  "nogi_02": {
+   "kolor": "#6A4A35",
+   "szorstkosc": 0.6
+  },
+  "klosz_01": {
+   "kolor": "#E2C4A2",
+   "szorstkosc": 0.6
+  },
+  "oprawka_01": {
+   "kolor": "#B39A6A",
+   "szorstkosc": 0.6
+  },
+  "zarnik_01": {
+   "kolor": "#FF8A2A",
+   "szorstkosc": 0.6
+  },
+  "zarowka_szklo_01": {
+   "kolor": "#F4E6C8",
+   "szorstkosc": 0.6
+  },
+  "dywan_01": {
+   "kolor": "#D4C1B1",
+   "szorstkosc": 0.6
+  },
+  "klosz_02": {
+   "kolor": "#EBE7DD",
+   "szorstkosc": 0.6
+  },
+  "oprawka_02": {
+   "kolor": "#9A8150",
+   "szorstkosc": 0.6
+  },
+  "korpus_01": {
+   "kolor": "#ECE8DF",
+   "szorstkosc": 0.6
+  },
+  "mat_01": {
+   "kolor": "#D7C8B5",
+   "szorstkosc": 0.6
+  },
+  "mat_02": {
+   "kolor": "#505052",
+   "szorstkosc": 0.6
+  },
+  "mat_03": {
+   "kolor": "#848484",
+   "szorstkosc": 0.6
+  },
+  "mat_04": {
+   "kolor": "#F4F5EF",
+   "szorstkosc": 0.6
+  },
+  "mat_05": {
+   "kolor": "#F4F5EF",
+   "szorstkosc": 0.6
+  },
+  "mat_06": {
+   "kolor": "#C9AC8C",
+   "szorstkosc": 0.6
+  },
+  "stal": {
+   "kolor": "#D2D3D4",
+   "szorstkosc": 0.3,
+   "metalicznosc": 0.3,
+   "odbicia": 0.1
+  },
+  "drzwi_wew": {
+   "kolor": "#F2F1EC",
+   "szorstkosc": 0.55,
+   "odbicia": 0.1
+  },
+  "drzwi_ost": {
+   "kolor": "#F2F1EC",
+   "szorstkosc": 0.55,
+   "odbicia": 0.1
+  },
+  "drzwi_ei30": {
+   "kolor": "#CBD0CC",
+   "szorstkosc": 0.4,
+   "odbicia": 0.2
+  },
+  "sofa107": {
+   "map": "len.webp",
+   "kolor": "#A6A8AC",
+   "rozmiar_m": 0.27,
+   "szorstkosc": 1,
+   "odbicia": 0,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "dywan107": {
+   "map": "dywan.webp",
+   "kolor": "#EDE5D3",
+   "rozmiar_m": 0.35,
+   "normal": "dywan_n.webp",
+   "szorstkosc": 1.0,
+   "odbicia": 0,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "klosz107": {
+   "kolor": "#E8E8E6",
+   "szorstkosc": 0.8,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "zaslona107": {
+   "kolor": "#243247",
+   "szorstkosc": 0.9,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "oslonka_monstera_108": {
+   "kolor": "#B08D57",
+   "szorstkosc": 0.6,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "oslonka_monstera_101": {
+   "kolor": "#B08D57",
+   "szorstkosc": 0.6,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_ceramika": {
+   "kolor": "#F4F3F0",
+   "szorstkosc": 0.12,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_chrom_ciemny": {
+   "kolor": "#3A3C3F",
+   "szorstkosc": 0.25,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_cien": {
+   "kolor": "#B9BAB8",
+   "szorstkosc": 0.3,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_czern_mat": {
+   "kolor": "#1E1F21",
+   "szorstkosc": 0.5,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_led_halo": {
+   "kolor": "#F9F7F1",
+   "szorstkosc": 0.5,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_lustro_p": {
+   "kolor": "#EEF0F1",
+   "szorstkosc": 0.02,
+   "odbicia": 1.0,
+   "metalicznosc": 0.0,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_odplyw_ciemny": {
+   "kolor": "#141516",
+   "szorstkosc": 0.6,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "AVP_zloto_szcz": {
+   "kolor": "#C9A66B",
+   "szorstkosc": 0.34,
+   "odbicia": 1.0,
+   "metalicznosc": 0.0,
+   "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "P2_163862_k": {
+   "kolor": "#F9F8F6",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: 163862_k"
+  },
+  "P2_163862_m": {
+   "kolor": "#C9C9C6",
+   "szorstkosc": 0.25,
+   "_pod": "nowy slot: 163862_m",
+   "odbicia": 1.0,
+   "metalicznosc": 0.0
+  },
+  "P2_179434_m": {
+   "kolor": "#DFDFDE",
+   "szorstkosc": 0.4,
+   "_pod": "nowy slot: 179434_m"
+  },
+  "P2_280634_k": {
+   "kolor": "#F9F8F6",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: 280634_k"
+  },
+  "P2_280634_m": {
+   "kolor": "#CDCDCE",
+   "szorstkosc": 0.25,
+   "_pod": "nowy slot: 280634_m",
+   "odbicia": 1.0,
+   "metalicznosc": 0.0
+  },
+  "P2_345957_d": {
+   "kolor": "#F6F6F5",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: 345957_d"
+  },
+  "P2_448972_m": {
+   "kolor": "#27221F",
+   "szorstkosc": 0.45,
+   "_pod": "nowy slot: 448972_m"
+  },
+  "P2_484763_d": {
+   "kolor": "#E3D4C3",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: 484763_d"
+  },
+  "P2_484763_m": {
+   "kolor": "#ECECEB",
+   "szorstkosc": 0.4,
+   "_pod": "nowy slot: 484763_m"
+  },
+  "P2_510007_korpus": {
+   "kolor": "#E9E8E3",
+   "szorstkosc": 0.45,
+   "_pod": "nowy slot: 510007_korpus"
+  },
+  "P2_562096_d": {
+   "kolor": "#EFE4D9",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: 562096_d"
+  },
+  "P2_609901_d": {
+   "kolor": "#A3A2A0",
+   "szorstkosc": 0.55,
+   "_pod": "nowy slot: 609901_d"
+  },
+  "P2_609901_u": {
+   "kolor": "#7D7C7A",
+   "szorstkosc": 0.4,
+   "_pod": "nowy slot: 609901_u",
+   "odbicia": 1.0,
+   "metalicznosc": 0.0
+  },
+  "P2_613055_k": {
+   "kolor": "#2A2A2A",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: 613055_k"
+  },
+  "P2_613055_m": {
+   "kolor": "#B8382F",
+   "szorstkosc": 0.45,
+   "_pod": "nowy slot: 613055_m"
+  },
+  "P2_613055_r": {
+   "kolor": "#8F2B24",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: 613055_r"
+  },
+  "P2_613055_s": {
+   "kolor": "#B23A30",
+   "szorstkosc": 0.7,
+   "_pod": "nowy slot: 613055_s"
+  },
+  "P2_613055_t": {
+   "kolor": "#A8352C",
+   "szorstkosc": 0.8,
+   "_pod": "nowy slot: 613055_t"
+  },
+  "P2_624242_dywan": {
+   "kolor": "#E1D5C0",
+   "szorstkosc": 1.0,
+   "_pod": "nowy slot: 624242_dywan"
+  },
+  "P2_748e59_nogi": {
+   "kolor": "#CDB8A1",
+   "szorstkosc": 0.55,
+   "_pod": "nowy slot: 748e59_nogi"
+  },
+  "P2_748e59_szew": {
+   "kolor": "#CBC5B8",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: 748e59_szew"
+  },
+  "P2_748e59_tkanina": {
+   "kolor": "#A4A3A5",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: 748e59_tkanina"
+  },
+  "P2_AVP_flisberget": {
+   "kolor": "#E4DACA",
+   "szorstkosc": 0.55,
+   "_pod": "nowy slot: AVP_flisberget"
+  },
+  "P2_AVP_miedz": {
+   "kolor": "#B87754",
+   "szorstkosc": 0.33,
+   "_pod": "nowy slot: AVP_miedz",
+   "odbicia": 1.0,
+   "metalicznosc": 0.0
+  },
+  "P2_b20c31_szew": {
+   "kolor": "#CBC5B8",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: b20c31_szew"
+  },
+  "P2_b20c31_tkanina": {
+   "kolor": "#F6F5EF",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: b20c31_tkanina"
+  },
+  "P2_c9a65e_d": {
+   "kolor": "#ECEDEA",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: c9a65e_d"
+  },
+  "P2_c9a65e_m": {
+   "kolor": "#E6E7E4",
+   "szorstkosc": 0.4,
+   "_pod": "nowy slot: c9a65e_m"
+  },
+  "P2_ciemny": {
+   "kolor": "#808080",
+   "szorstkosc": 0.42,
+   "_pod": "nowy slot: ciemny"
+  },
+  "P2_d1feef_materac": {
+   "kolor": "#CCCFD6",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: d1feef_materac"
+  },
+  "P2_d1feef_nogi": {
+   "kolor": "#333333",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: d1feef_nogi"
+  },
+  "P2_d1feef_rama": {
+   "kolor": "#D4CEC4",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: d1feef_rama"
+  },
+  "P2_d1feef_zaglowek": {
+   "kolor": "#E5DDD3",
+   "szorstkosc": 0.95,
+   "_pod": "nowy slot: d1feef_zaglowek"
+  },
+  "P2_DL_obraz_2_06": {
+   "kolor": "#C9B79A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_obraz_2-06"
+  },
+  "P2_DL_pled_2_02": {
+   "kolor": "#C9C9C6",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_pled_2-02"
+  },
+  "P2_DL_pled_2_06": {
+   "kolor": "#C9C9C6",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_pled_2-06"
+  },
+  "P2_DL_poszewka_2_02": {
+   "kolor": "#1F2C4A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_poszewka_2-02"
+  },
+  "P2_DL_poszewka_2_06": {
+   "kolor": "#1F2C4A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_poszewka_2-06"
+  },
+  "P2_DL_poszewka_2_07": {
+   "kolor": "#1F2C4A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_poszewka_2-07"
+  },
+  "P2_DL_poszewka_2_08": {
+   "kolor": "#1F2C4A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_poszewka_2-08"
+  },
+  "P2_DL_rama_obrazu": {
+   "kolor": "#2A2622",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_rama_obrazu"
+  },
+  "P2_DL_X_2_07_obraz": {
+   "kolor": "#C9B79A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_X_2-07_obraz"
+  },
+  "P2_DL_X_2_08_obraz": {
+   "kolor": "#C9B79A",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DL_X_2-08_obraz"
+  },
+  "P2_Dots_Stroke": {
+   "kolor": "#E7E7E7",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: Dots Stroke"
+  },
+  "P2_DYWANIK_2_05": {
+   "kolor": "#1F2A44",
+   "szorstkosc": 0.9,
+   "_pod": "nowy slot: DYWANIK_2-05"
+  },
+  "P2_ea8605_materac": {
+   "kolor": "#F9F9F8",
+   "szorstkosc": 0.85,
+   "_pod": "nowy slot: ea8605_materac"
+  },
+  "P2_ea8605_rama": {
+   "kolor": "#ECEBE6",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: ea8605_rama"
+  },
+  "P2_gres_nk": {
+   "kolor": "#D6D7DC",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: gres_nk"
+  },
+  "P2_Material": {
+   "kolor": "#E7E7E7",
+   "szorstkosc": 0.5,
+   "_pod": "nowy slot: Material"
+  },
+  "P2_potted_plant_01_leaves": {
+   "kolor": "#3F6B3A",
+   "szorstkosc": 0.7,
+   "_pod": "nowy slot: potted_plant_01_leaves.001",
+   "_pod_override": true
+  },
+  "P2_potted_plant_01_pot": {
+   "kolor": "#CFC6B8",
+   "szorstkosc": 0.7,
+   "_pod": "nowy slot: potted_plant_01_pot.001"
+  },
+  "P2_potted_plant_02_leaves": {
+   "kolor": "#3F6B3A",
+   "szorstkosc": 0.7,
+   "_pod": "nowy slot: potted_plant_02_leaves.001",
+   "_pod_override": true
+  },
+  "P2_potted_plant_02_pot": {
+   "kolor": "#CFC6B8",
+   "szorstkosc": 0.7,
+   "_pod": "nowy slot: potted_plant_02_pot.001"
+  },
+  "P2_rama": {
+   "kolor": "#818186",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: rama"
+  },
+  "P2_tkanina": {
+   "kolor": "#C5C4C0",
+   "szorstkosc": 0.6,
+   "_pod": "nowy slot: tkanina"
+  }
+ }
+}

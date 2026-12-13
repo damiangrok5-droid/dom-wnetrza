@@ -151,7 +151,7 @@ const S = () => st.m.style[st.styl];
 const F = () => st.fl === 'poddasze' && st.m.poddasze ? st.m.poddasze : st.m;
 const PU = () => F().punkty;
 // 11.12 01:40 (AD): spacer 3D poddasza – na razie tylko staging QA (?qa=1&pod=1): GLB spacer_pod_v4.glb + materialy_pod_v4.json obok parteru; schody = przejście (teleport) między piętrami
-const ATTIC_STYLES = new Set(['cm','ja','mo']);   // staging publikacji: style z bake'iem poddasza (bramka interim OK)
+const ATTIC_STYLES = new Set(['cm','il','ja','mo','nk','sk']);   // staging publikacji: style z bake'iem poddasza (bramka interim OK)
 const QP = () => (q.get('qa') === '1' && q.get('pod') === '1') || ATTIC_STYLES.has(st.styl);
 const OLDPOD = () => !!st.m?.poddasze?.style?.[st.styl]?.glb;   // 11.12: stare poddasze (3d/spacer_poddasze, SP3 – jak na żywo): dane z glb w manifeście poddasza
 const walkMat = () => st.fl !== 'poddasze' ? W()?.materialy : (QP() ? S()?.warianty.podstawowy?.materialy?.replace(/materialy\.json$/, 'materialy_pod_v4.json') : (OLDPOD() ? W()?.materialy : null));   // QA nowy bake (v4 tylko wariant podstawowy) lub stare poddasze, jeśli manifest ma glb
