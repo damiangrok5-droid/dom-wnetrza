@@ -238,31 +238,11 @@ function roomCard(r){
     ${r.doors.length?`<p><b>Drzwi:</b> ${r.doors.map(esc).join('; ')}</p>`:''}
    </details></div></article>`;
 }
-/* ---------- autowalidacja: plakietka + „Materiały w tym widoku” (dane: data/walidacja-<styl>.json) ---------- */
-const fname=src=>String(src).split('/').pop().split('?')[0];
-const OC={ok:'zgodny',partial:'częściowo',generic:'ogólnikowy',mismatch:'niezgodny',luka_csv:'brak w CSV',nieczytelne:'nieczytelny'};
-const wTag=b=>{const m=String(b).match(/^\[([^\]]+)\]\s*(.*)$/);if(!m)return ['',b];let t=m[1],x=m[2];if(t==='auto'){t='kontrola';x=x.replace(/^znak_wodny:.*/,'brak znaku wodnego „wizualizacja nastrojowa (AI)”').replace(/^[a-z_]+:\s*/,'');}return [t,x];};
-function wBadge(v){if(!v)return '';const st=String(v.status||'');if(st==='zgodne')return '<span class="wbadge ok">✓ zgodne</span>';if(st.startsWith('niezweryfikowane'))return '<span class="wbadge neu" title="obraz nie był jeszcze sprawdzony przez testera">do weryfikacji</span>';return '<span class="wbadge bad">✕ do poprawy</span>';}
-function wPrice(p){const c=p.cena!=null?zl2(p.cena):(p.cena_txt||'cena niezweryfikowana');const q=p.ilosc!=null?` × ${String(p.ilosc).replace('.',',')} ${esc(p.jednostka||'')}`:'';const su=p.suma!=null?` = <b>${zl2(p.suma)}</b>`:(p.suma_txt?` = <b>${esc(p.suma_txt)} zł</b>`:'');return `${esc(c)}${q}${su}`;}
-function wBlock(v,i,n){
-  if(!v)return '';
-  const ok=v.status==='zgodne';
-  const fails=v.bledy.map(b=>{const [t,x]=wTag(b);return `<li>${t?`<span class="wk">${esc(t)}</span> `:''}${esc(x)}</li>`;}).join('');
-  const mats=v.materialy.map(m=>`<li class="o-${esc(m.ocena)}"><div class="wn"><span>${esc(m.nazwa)}</span><i>${esc(OC[m.ocena]||m.ocena)}</i></div>
-    ${m.produkty.map(p=>`<div class="wp">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.produkt)}</a>`:esc(p.produkt)}<small>${esc(p.sklep)} · ${wPrice(p)}</small></div>`).join('')}
-    ${m.uwagi&&m.ocena!=='ok'?`<div class="wu">Na wizualizacji: ${esc(m.uwagi)}</div>`:''}</li>`).join('');
-  return `<details class="walv ${ok?'ok':'bad'}"><summary>${wBadge(v)} ${n>1?`Ujęcie ${i+1}: `:''}Materiały w tym widoku <small>(${v.materialy.length})</small></summary>
-   ${fails?`<div class="wfail"><b>Do poprawy:</b><ul>${fails}</ul></div>`:''}
-   <ul class="wmat">${mats}</ul>
-   ${v.luki.length?`<p class="wluki"><b>Widoczne, ale brak w liście zakupów:</b> ${v.luki.map(esc).join(', ')}</p>`:''}
-   ${v.liczba_uwag?`<p class="wluki">${v.liczba_uwag} ${pl(v.liczba_uwag,'drobna uwaga','drobne uwagi','drobnych uwag')} – szczegóły w walidacja/raport.md</p>`:''}</details>`;
-}
-function fillImgs(wrap,list,r,W){
+function fillImgs(wrap,list,r){
   if(!list.length)return;
   const L=list.map((x,i)=>({src:x.src,note:x.note,cap:x.cap&&x.title?x.cap:`${r.id} ${r.name}`+(x.cap?` – ${x.cap}`:'')}));
-  const wv=L.map(x=>W?.widoki?.[fname(x.src)]);
   const n=L.length;
-  wrap.innerHTML=`<div class="imgs">${L.map((x,i)=>`<button data-i="${i}" aria-label="Powiększ ujęcie ${i+1}"><img loading="${i?'lazy':'eager'}" decoding="async" src="${esc(x.src)}" alt="${esc(x.cap)}">${wBadge(wv[i])}${n>1?`<span class="vcnt">${i+1}/${n}</span>`:''}</button>`).join('')}</div>${n>1?`<div class="thumbs" role="tablist">${L.map((x,i)=>`<button type="button" role="tab" data-t="${i}" class="${i?'':'on'}" aria-label="Ujęcie ${i+1}"><img loading="lazy" decoding="async" src="${esc(x.src)}" alt=""></button>`).join('')}</div><div class="capt vcap">${n} ${pl(n,'ujęcie','ujęcia','ujęć')} z różnych stron – przesuń palcem lub dotknij miniatury</div>`:''}`;
+  wrap.innerHTML=`<div class="imgs">${L.map((x,i)=>`<button data-i="${i}" aria-label="Powiększ ujęcie ${i+1}"><img loading="${i?'lazy':'eager'}" decoding="async" src="${esc(x.src)}" alt="${esc(x.cap)}">${n>1?`<span class="vcnt">${i+1}/${n}</span>`:''}</button>`).join('')}</div>${n>1?`<div class="thumbs" role="tablist">${L.map((x,i)=>`<button type="button" role="tab" data-t="${i}" class="${i?'':'on'}" aria-label="Ujęcie ${i+1}"><img loading="lazy" decoding="async" src="${esc(x.src)}" alt=""></button>`).join('')}</div><div class="capt vcap">${n} ${pl(n,'ujęcie','ujęcia','ujęć')} z różnych stron – przesuń palcem lub dotknij miniatury</div>`:''}`;
   const sc=wrap.querySelector('.imgs');
   wrap.querySelectorAll('.imgs button').forEach(b=>b.onclick=()=>{const ok=L.filter(x=>!x.bad);openLB(ok,Math.max(0,ok.indexOf(L[+b.dataset.i])));});
   if(n>1){
@@ -275,7 +255,7 @@ function fillImgs(wrap,list,r,W){
     if(!wrap.querySelector('img'))wrap.innerHTML='<div class="ph"><b>W przygotowaniu</b><span>plik wizualizacji jeszcze niedostępny</span></div>';});
   const box=wrap.closest('.room')?.querySelector('.wal');
   const notes=[...new Set(L.map(x=>x.note).filter(Boolean))].map(n=>`<p class="note vnote">⚠ ${esc(n)}</p>`).join('');
-  if(box)box.innerHTML=notes+(W?wv.map((v,i)=>wBlock(v,i,L.length)).join(''):'');
+  if(box)box.innerHTML=notes;
 }
 async function viewRooms(){
   const st=styleBy(cur());
@@ -286,14 +266,14 @@ async function viewRooms(){
    <p style="margin-top:24px"><a class="btn" href="#/zakupy/${st.slug}">Lista zakupów – ${esc(st.name)} →</a></p>`;
   app.querySelectorAll('img.plan').forEach(im=>im.onclick=()=>openLB([{src:im.dataset.plan,cap:im.dataset.cap}],0));
   spacerLinks(st.slug);
-  const [m,W]=await Promise.all([st.slug==='moj-styl'?loadMojManifest():loadManifest(st.slug),(bezPlikow(st.slug)?Promise.resolve(null):getJSON(`data/walidacja-${st.slug}.json`).catch(()=>null))]);
+  const m=await (st.slug==='moj-styl'?loadMojManifest():loadManifest(st.slug));
   if(cur()!==st.slug)return;
   for(const r of S.rooms){
     const wrap=app.querySelector(`[data-room="${r.slug}"]`);if(!wrap)continue;
-    if(m&&m.rooms[r.slug]?.length)fillImgs(wrap,m.rooms[r.slug],r,W);
+    if(m&&m.rooms[r.slug]?.length)fillImgs(wrap,m.rooms[r.slug],r);
     else if(m&&m.pending&&r.slug in m.pending)phNowyUklad(wrap,r,m.pending[r.slug],st.slug);
-    else if(m)fillImgs(wrap,[],r,W); /* manifest jest, pokój bez wizualizacji – nie sondujemy plików (404) */
-    else probeRoom(st.slug,r.slug).then(l=>{if(cur()===st.slug)fillImgs(wrap,l,r,W);});
+    else if(m)fillImgs(wrap,[],r); /* manifest jest, pokój bez wizualizacji – nie sondujemy plików (404) */
+    else probeRoom(st.slug,r.slug).then(l=>{if(cur()===st.slug)fillImgs(wrap,l,r);});
   }
 }
 /* wizualizacja wycofana (nieaktualny układ): plansza zastępcza + odnośniki do rzutu i spaceru 3D/360° albo modelu 3D */
