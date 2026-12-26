@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu wyzszy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Barlinek Deska Dąb Colorado Grande (1-lamelowa, długi format)",
-  "sciana": "Farba Tikkurila Optiva Ceramic Super Matt [3] 9 l (baza A, do barwienia)"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

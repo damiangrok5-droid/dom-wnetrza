@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Barlinek Deska podłogowa Dąb Country 1L 14 x 180 x 725 mm",
-  "sciana": "Farba lateksowa Beckers Vaggfarg Colour inspiration 5 l"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

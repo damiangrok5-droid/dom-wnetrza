@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Deska podłogowa fornirowana lakierowana Zip Podłoga Beskidzka Dąb Natura 1,52 m2",
-  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

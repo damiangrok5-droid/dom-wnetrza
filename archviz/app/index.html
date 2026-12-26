@@ -21,6 +21,7 @@
   --text:#1f1b16;--text-2:#5e554a;--text-3:#73695d;
   --accent:#8a5a32;--accent-fill:#7a4e2a;--on-accent:#fff;
   --bar:rgba(246,243,238,.82);--shadow:0 8px 24px rgba(31,27,22,.08);
+  --ok-bg:#e5f3ea;--ok-tx:#166534;--warn-bg:#fef3c7;--warn-tx:#92400e;--bad-bg:#fee2e2;--bad-tx:#991b1b;
   --r-s:8px;--r-m:12px;--r-l:16px;--r-xl:20px;
   --ease:cubic-bezier(.22,1,.36,1);
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
@@ -32,12 +33,13 @@
   --text:#efe9de;--text-2:#b3ab9f;--text-3:#948d82;
   --accent:#d9a877;--accent-fill:#e6c19b;--on-accent:#1f1b16;
   --bar:rgba(18,17,16,.80);--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark;
+  --ok-bg:rgba(48,209,88,.16);--ok-tx:#6ee7a0;--warn-bg:rgba(255,159,10,.18);--warn-tx:#fbbf24;--bad-bg:rgba(255,69,58,.18);--bad-tx:#f87171;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#121110;--card:#1c1a18;--raised:#262421;--sep:rgba(239,233,222,.10);--sep-2:rgba(239,233,222,.18);
   --text:#efe9de;--text-2:#b3ab9f;--text-3:#948d82;
   --accent:#d9a877;--accent-fill:#e6c19b;--on-accent:#1f1b16;
-  --bar:rgba(18,17,16,.80);--shadow:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+  --bar:rgba(18,17,16,.80);--shadow:0 8px 24px rgba(0,0,0,.4);--ok-bg:rgba(48,209,88,.16);--ok-tx:#6ee7a0;--warn-bg:rgba(255,159,10,.18);--warn-tx:#fbbf24;--bad-bg:rgba(255,69,58,.18);--bad-tx:#f87171;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.45 var(--font);min-height:100vh;min-height:100dvh;overflow-x:clip;
@@ -162,8 +164,14 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-c
 .plist .meta{grid-column:1/-1;color:var(--text-3);font-size:13px}
 .plist a{overflow-wrap:anywhere}
 .room-wait{margin:12px 0 0;font-size:13px;color:var(--text-3)}
-.plist a{display:inline-block;padding:4px 0}   /* myszka: cel ≥24 px (WCAG 2.5.8) */
-@media (pointer:coarse){.plist a{display:inline-block;padding:10px 0}.plist li{padding:2px 0}}
+.plist a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0}
+.plist li{align-items:center;padding:4px 0}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.2;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;vertical-align:middle;margin-left:6px}
+.badge.ok{background:var(--ok-bg);color:var(--ok-tx)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-tx)}
+.badge.bad{background:var(--bad-bg);color:var(--bad-tx)}
+.badge.neu{background:var(--raised);color:var(--text-2)}
+.sum-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;font-size:13px;color:var(--text-2)}
 .room-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font-size:13px;border-top:1px solid var(--sep)}
 @media (hover:hover){.nav a:hover{color:var(--text)}.chip:hover{border-color:var(--text-3)}.btn:hover{border-color:var(--text-3)}}
@@ -171,10 +179,11 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
 .shot figcaption .note{display:block;font-size:12px;opacity:.75;margin-top:2px}
 
 /* plan domu */
-:root{--accent-soft:rgba(138,90,50,.16);--room-none:rgba(31,27,22,.04);--wall:#4a4238;--glass:#6d8fa3}
-:root[data-theme=dark]{--accent-soft:rgba(217,168,119,.22);--room-none:rgba(239,233,222,.05);--wall:#8d857a;--glass:#7aa0b5}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent-soft:rgba(217,168,119,.22);--room-none:rgba(239,233,222,.05);--wall:#8d857a;--glass:#7aa0b5}}
-.seg{display:flex;gap:4px;padding:4px;border-radius:var(--r-m);background:var(--raised);margin:0 0 16px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+:root{--accent-soft:rgba(138,90,50,.16);--room-none:rgba(31,27,22,.04);--wall:#4a4238;--glass:#6d8fa3;--ok-bg:rgba(22,163,74,.12);--ok-tx:#14532d;--warn-bg:rgba(217,119,6,.13);--warn-tx:#92400e;--bad-bg:rgba(220,38,38,.12);--bad-tx:#b91c1c}
+:root[data-theme=dark]{--accent-soft:rgba(217,168,119,.22);--room-none:rgba(239,233,222,.05);--wall:#8d857a;--glass:#7aa0b5;--ok-bg:rgba(76,195,138,.16);--ok-tx:#5dd39e;--warn-bg:rgba(245,158,11,.16);--warn-tx:#f6b756;--bad-bg:rgba(229,72,77,.18);--bad-tx:#f27478}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent-soft:rgba(217,168,119,.22);--room-none:rgba(239,233,222,.05);--wall:#8d857a;--glass:#7aa0b5;--ok-bg:rgba(76,195,138,.16);--ok-tx:#5dd39e;--warn-bg:rgba(245,158,11,.16);--warn-tx:#f6b756;--bad-bg:rgba(229,72,77,.18);--bad-tx:#f27478}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:var(--r-m);background:var(--raised);margin:0 0 16px;width:max-content;max-width:100%}
+@media (max-width:560px){.seg{width:100%}.seg a,.seg button{flex:1 1 auto;justify-content:center;padding:0 12px;font-size:14px}}
 .seg a,.seg button{border:0;background:transparent;font:inherit;cursor:pointer;flex:none;min-height:44px;padding:0 16px;display:flex;align-items:center;border-radius:var(--r-s);text-decoration:none;color:var(--text-2);font-size:15px;touch-action:manipulation;transition:background-color .15s var(--ease),color .15s var(--ease)}
 .seg a[aria-current=page],.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--sep-2)}
 .seg a:active,.seg button:active{transform:scale(.97)}
@@ -201,7 +210,7 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
 .chips-wrap .chip{font-size:14px;padding:8px 12px}
 /* podsumowanie */
 .stat-row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.wide{grid-column:1/-1}.stat.hero{border-color:var(--accent-fill)}.stat .v{font-size:22px}
+.stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.wide{grid-column:1/-1}.stat.stat-hero{border-color:var(--accent-fill)}.stat .v{font-size:22px}
 @media (min-width:720px){.stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.wide{grid-column:auto}.stat .v{font-size:28px}}
 .stat{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:16px 20px;min-width:0}
 .stat .k{font-size:13px;color:var(--text-3)}
@@ -303,6 +312,236 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
 .rstat ul{margin:4px 0 8px;padding-left:18px}
 .rstat li{margin:2px 0}
 .rstat .note-s{margin:6px 0 0}
+
+/* ---------- zakupy & budowa (Fala 2) */
+.zk-prog{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:16px;margin:0 0 16px}
+.zk-prog-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+.zk-prog-nums{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.zk-prog-sub{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.zk-bar{height:8px;border-radius:999px;background:var(--raised);overflow:hidden}
+.zk-bar i{display:block;height:100%;background:var(--accent-fill);border-radius:999px;transition:width .24s var(--ease)}
+.zk-filters{display:grid;gap:10px;margin:0 0 16px}
+.zk-search-wrap{position:relative;display:flex;align-items:center}
+.zk-search-wrap svg{position:absolute;left:14px;width:18px;height:18px;color:var(--text-3);pointer-events:none}
+.zk-input{width:100%;min-height:44px;padding:10px 14px;border-radius:var(--r-m);border:1px solid var(--sep-2);background:var(--card);color:var(--text);font:400 16px/1.35 var(--font);appearance:none;-webkit-appearance:none;transition:border-color .15s var(--ease)}
+.zk-search-wrap .zk-input{padding-left:40px}
+.zk-input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.zk-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zk-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--sep-2);background:var(--card);color:var(--text-2);font:400 14px/1 var(--font);cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.zk-chip[aria-pressed=true],.zk-chip[aria-checked=true]{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill)}
+.zk-chip:active{transform:scale(.97)}
+.zk-stat{font-size:13px;color:var(--text-2);margin:0 0 12px;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.zk-list{display:grid;gap:10px}
+.zk-item{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:12px 14px;content-visibility:auto;contain-intrinsic-size:auto 108px;transition:opacity .18s var(--ease)}
+.zk-item.bought{opacity:.62}
+.zk-item.bought .zk-title{text-decoration:line-through;color:var(--text-2)}
+.zk-row{display:flex;gap:12px;align-items:flex-start}
+.zk-chk{flex:none;width:44px;height:44px;margin:-4px 0 -4px -6px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;border-radius:var(--r-m);color:var(--text-3)}
+.zk-chk:active{transform:scale(.94)}
+.zk-box{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--sep-2);background:var(--bg);display:grid;place-items:center;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.zk-chk[aria-pressed=true] .zk-box{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.zk-chk svg{width:15px;height:15px;stroke-width:2.4}
+.zk-body{flex:1;min-width:0}
+.zk-title{display:inline-block;font-size:15px;font-weight:500;line-height:1.35;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+a.zk-title{text-decoration:underline;text-decoration-color:var(--sep-2);text-underline-offset:3px}
+@media (hover:hover){a.zk-title:hover{color:var(--accent);text-decoration-color:var(--accent)}}
+.zk-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--text-2)}
+.zk-price{flex:none;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zk-sum{font-size:15px;font-weight:600;color:var(--text)}
+.zk-unit{font-size:12px;color:var(--text-3);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;line-height:1.35;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok-tx)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-tx)}
+.badge.bad{background:var(--bad-bg);color:var(--bad-tx)}
+.badge.neu{background:var(--raised);color:var(--text-2)}
+.zk-alt{margin-top:10px;border-top:1px solid var(--sep);padding-top:8px}
+.zk-alt summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:14px;font-weight:500;color:var(--accent);touch-action:manipulation}
+.zk-alt summary::-webkit-details-marker{display:none}
+.zk-alt-list{display:grid;gap:8px;padding:6px 0 2px}
+.zk-alt-opt{background:var(--raised);border:1px solid var(--sep);border-radius:var(--r-m);padding:10px 12px;display:grid;gap:4px}
+.zk-alt-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.zk-alt-head b{font-size:14px;font-weight:500;color:var(--text)}
+.zk-alt-diff{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.zk-alt-note{font-size:13px;color:var(--text-2);margin:0}
+.zk-alt-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:500;color:var(--accent);text-decoration:none}
+.zk-alt-link svg{width:16px;height:16px}
+.zk-pkg{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:12px 16px;margin:0 0 16px}
+.zk-pkg summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:500}
+.zk-pkg summary::-webkit-details-marker{display:none}
+.zk-pkg-grid{display:grid;gap:10px;margin-top:10px}
+@media (min-width:720px){.zk-pkg-grid{grid-template-columns:1fr 1fr}}
+.zk-pkg-card{background:var(--raised);border-radius:var(--r-m);padding:12px;display:grid;gap:4px}
+.zk-pkg-card strong{font-size:14px;font-weight:600}
+.zk-pkg-card p{margin:0;font-size:13px;color:var(--text-2)}
+/* budowa */
+.bd-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px 16px;margin:0 0 16px}
+.bd-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bd-toast{font-size:13px;font-weight:500;color:var(--ok-tx);min-height:20px}
+.bd-list{display:grid;gap:12px;margin:0 0 32px}
+.bd-m{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px 16px;display:grid;gap:8px}
+.bd-m-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bd-m-title{font-size:15px;font-weight:500;color:var(--text)}
+.bd-m-what{margin:0;font-size:14px;color:var(--text-2);line-height:1.45}
+.bd-m-meta{display:grid;gap:4px;font-size:13px;color:var(--text-2);background:var(--raised);border-radius:var(--r-s);padding:8px 10px}
+.bd-m-meta b{color:var(--text);font-weight:500}
+.bd-m label{font-size:13px;font-weight:500;color:var(--text-2);display:block;margin-bottom:4px}
+.bd-trades{display:grid;gap:10px}
+.bd-trade{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:0 16px}
+.bd-trade summary{list-style:none;cursor:pointer;min-height:52px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;touch-action:manipulation}
+.bd-trade summary::-webkit-details-marker{display:none}
+.bd-trade-l{display:flex;align-items:center;gap:10px;min-width:0}
+.bd-trade-code{flex:none;width:28px;height:28px;border-radius:8px;background:var(--raised);color:var(--text);font-family:var(--mono);font-size:13px;font-weight:600;display:grid;place-items:center}
+.bd-trade-t{font-size:15px;font-weight:500;color:var(--text)}
+.bd-trade-r{flex:none;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.bd-trade-body{padding:0 0 16px;border-top:1px solid var(--sep)}
+.bd-checks{margin:12px 0 0;padding:0 0 0 18px;font-size:13px;color:var(--text-2);display:grid;gap:6px}
+.bd-checks li{line-height:1.45}
+.btn-quiet{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--sep-2);border-radius:var(--r-m);background:transparent;color:var(--text-2);font:400 14px/1 var(--font);cursor:pointer;touch-action:manipulation}
+.btn-quiet:active{transform:scale(.97)}
+@media (max-width:480px){.zk-row{flex-wrap:wrap}.zk-price{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding-left:44px;border-top:1px solid var(--sep);padding-top:8px;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.zk-bar i,.zk-chip,.zk-chk,.zk-item{transition:none}}
+
+.nav a{white-space:nowrap}
+
+/* ---------- Fala 5: harmonogram osi czasu, ulubione kadry i notatki na pokój */
+.gal-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.shot{position:relative}
+.shot button.fav-btn{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(18,17,16,.52);color:#fff;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .14s var(--ease),background-color .15s var(--ease)}
+.shot button.fav-btn:active{transform:scale(.93)}
+.shot button.fav-btn[aria-pressed=true]{background:#c94a38;border-color:#c94a38;color:#fff}
+.shot button.fav-btn svg{width:20px;height:20px}
+.shot button.fav-btn[aria-pressed=true] svg path{fill:currentColor}
+.rm-note{margin-top:12px;border-top:1px solid var(--sep);padding-top:6px}
+.rm-note summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--text-2);touch-action:manipulation}
+.rm-note summary::-webkit-details-marker{display:none}
+.rm-note textarea{width:100%;min-height:72px;margin-top:6px;padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--sep-2);background:var(--bg);color:var(--text);font:400 16px/1.4 var(--font);resize:vertical}
+.pk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.bd-sched-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px 16px;margin:0 0 14px}
+.bd-sched-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bd-sched-in label{font-size:14px;font-weight:500;color:var(--text-2)}
+.bd-sched-in input[type=date]{width:auto;min-width:170px}
+.bd-tl{display:grid;gap:10px;margin:0 0 28px}
+.bd-phase{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;transition:opacity .18s var(--ease)}
+.bd-phase.done{opacity:.66}
+.bd-phase.done .bd-ph-t{text-decoration:line-through;color:var(--text-2)}
+.bd-ph-body{flex:1;min-width:0;display:grid;gap:6px}
+.bd-ph-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.bd-ph-t{font-size:15px;font-weight:500;color:var(--text)}
+.bd-ph-dates{font-family:var(--mono);font-size:12px;color:var(--text-2)}
+.bd-ph-desc{margin:0;font-size:13px;color:var(--text-2);line-height:1.45}
+.bd-ph-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.fav-btn,.bd-phase{transition:none}}
+
+
+/* ---------- Fala 4: kalkulator budżetu, kopia zapasowa JSON, usprawnione porównanie stylów */
+.bsim{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:16px;margin:14px 0;display:grid;gap:14px}
+.bsim-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.bsim-sliders{display:grid;gap:12px}
+@media (min-width:720px){.bsim-sliders{grid-template-columns:1fr 1fr;gap:18px}}
+.bsim-ctl{display:grid;gap:4px}
+.bsim-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:var(--text-2)}
+.bsim-ctl label b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.bsim-range{width:100%;height:44px;margin:0;accent-color:var(--accent-fill);cursor:pointer;touch-action:manipulation}
+.bsim-stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--raised);gap:1px}
+.bsim-stack span{display:block;height:100%;transition:width .2s var(--ease)}
+.bsim-leg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.bsim-leg span{display:inline-flex;align-items:center;gap:6px}
+.bsim-leg i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.bsim-deltas{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.bsim-res{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:12px;border-top:1px solid var(--sep);font-variant-numeric:tabular-nums}
+.bsim-res strong{font-size:20px;font-weight:600}
+.bk-panel{margin-top:20px}
+.bk-panel summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:500;touch-action:manipulation}
+.bk-panel summary::-webkit-details-marker{display:none}
+.bk-body{padding-top:12px;border-top:1px solid var(--sep);display:grid;gap:12px}
+.bk-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bk-file{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--sep-2);border-radius:var(--r-m);background:var(--card);color:var(--text);font:500 14px/1 var(--font);cursor:pointer;touch-action:manipulation}
+.bk-file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.bk-ta{width:100%;min-height:76px;padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--sep-2);background:var(--bg);color:var(--text);font:400 16px/1.35 var(--mono);resize:vertical}
+.cmp-ctl{display:grid;gap:10px;margin:0 0 14px}
+@media (min-width:680px){.cmp-ctl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cmp-ctl label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--text-2)}
+.cmp-ctl select{min-height:44px;padding:8px 12px;border-radius:var(--r-m);border:1px solid var(--sep-2);background:var(--card);color:var(--text);font:400 16px/1.3 var(--font)}
+.cmp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.cslide .hd{min-width:44px;min-height:44px;display:grid;place-items:center}
+.cslide .hd i{width:40px;height:40px;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.bsim-stack span{transition:none}}
+
+
+/* ---------- Fala 3: pasek stylów 1-rzędowy, symulator pakietów, przepływy etapów, porównywarka ofert */
+.zk-styles{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 0 14px;padding:2px 0}
+.zk-styles::-webkit-scrollbar{display:none}
+.zk-styles .zk-chip{flex:0 0 auto}
+.zk-sim{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:12px 14px;margin:0 0 14px;display:grid;gap:10px}
+.zk-sim-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--text-2)}
+.zk-sim-hd b{color:var(--text);font-weight:500;font-size:14px}
+.zk-sim-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:var(--r-m);background:var(--raised)}
+.zk-sim-seg button{border:0;background:transparent;color:var(--text-2);font:500 13px/1.2 var(--font);min-height:44px;padding:6px 8px;border-radius:var(--r-s);cursor:pointer;touch-action:manipulation;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.zk-sim-seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--sep-2)}
+.zk-sim-seg button:active{transform:scale(.97)}
+.zk-item.swapped{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.zk-act-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.zk-room-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--accent-fill);color:var(--on-accent);border:0;font:500 14px/1 var(--font);cursor:pointer;touch-action:manipulation}
+.zk-room-pill svg{width:15px;height:15px}
+.bd-stages{display:grid;gap:10px;margin:0 0 28px}
+@media (min-width:680px){.bd-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.bd-stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bd-stg{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px;display:grid;gap:6px;align-content:start}
+.bd-stg-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bd-stg-sum{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+.bd-stg-t{font-size:14px;font-weight:500;color:var(--text)}
+.bd-stg-note{margin:0;font-size:12px;color:var(--text-2);line-height:1.4}
+.bd-qsum{background:var(--card);border:1px solid var(--sep);border-radius:var(--r-l);padding:14px 16px;margin:0 0 16px;display:grid;gap:8px}
+.bd-qsum-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.bd-qbox{margin-top:14px;padding:12px;border-radius:var(--r-m);background:var(--raised);display:grid;gap:10px}
+.bd-qgrid{display:grid;gap:10px}
+@media (min-width:640px){.bd-qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bd-qfield label{display:block;font-size:12px;font-weight:500;color:var(--text-2);margin-bottom:4px}
+
+
+/* ---------- Fala 6: @media print, karta wymiarów w #/plan */
+.view-hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.view-hrow h1{margin:0}
+.btn-print{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:var(--r-m);border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+.btn-print:hover{border-color:var(--accent)}
+.btn-print svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.plan-note{margin:10px 0 12px;padding:10px 12px;border-radius:var(--r-m);background:var(--raised);border:1px solid var(--sep);font-size:13.5px;line-height:1.45;color:var(--text)}
+.plan-note b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-2);margin-bottom:4px;font-weight:600}
+.pr-scope{font-size:16px !important;min-height:44px !important}.bk-panel input[type=file]{min-height:44px;font-size:16px}
+.print-hdr{display:none}
+@media print{
+  :root,[data-theme="dark"],[data-theme="light"]{
+    --bg:#ffffff !important;--card:#ffffff !important;--raised:#f6f6f6 !important;
+    --text:#111111 !important;--text-2:#3f3f3f !important;--sep:#cccccc !important;--accent:#222222 !important;
+  }
+  html,body{background:#ffffff !important;color:#111111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.tabbar,.seg,.btn-print,.bk-panel,.zk-chips,.zk-search-row,.zk-styles,.bd-actions,input[type="range"],#foot,.pr,.lb,#gal-tools,.fav-btn{display:none !important}
+  main{max-width:none !important;padding:0 !important;margin:0 !important}
+  .print-hdr{display:flex !important;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #222;padding:0 0 8px;margin:0 0 14px;font-size:11pt;font-weight:600;color:#111}
+  .bd-phase,.bd-m,.bd-stg,.bd-trade,.zk-card,.sim-card,.room,.sum-card,.plan-card{break-inside:avoid;page-break-inside:avoid;box-shadow:none !important;background:#ffffff !important;color:#111111 !important;border:1px solid #cccccc !important}
+  a{color:#111111 !important;text-decoration:none !important}
+}
+
+
+/* ---------- Fala 7: paragony w #/zakupy + odbiór techniczny GW w #/budowa */
+.zk-title{display:inline-flex;align-items:center;min-height:44px}
+.zk-real-bar{margin-top:10px;padding-top:10px;border-top:1px solid var(--sep);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.zk-act-pay{margin-top:10px;padding-top:10px;border-top:1px dashed var(--sep);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.zk-act-pay label{font-size:13px;font-weight:500;color:var(--text-2)}
+.zk-pay-in{width:140px;max-width:100%;min-height:44px;font-size:16px}
+.odb-panel{margin:18px 0 22px}
+.odb-list{display:grid;gap:10px;margin-top:12px}
+.odb-row{padding:12px;border:1px solid var(--sep);border-radius:var(--r-m);background:var(--raised);display:grid;gap:8px}
+.odb-row.err{border-color:#c94a38}
+.odb-row.ok{border-color:#2f7d57}
+.odb-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.odb-t{font-size:14px;font-weight:500;color:var(--text);line-height:1.35;flex:1 1 200px}
+.odb-btns{display:flex;gap:6px;flex:none}
+.odb-btn{min-height:44px;min-width:68px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--sep);background:var(--card);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+.odb-btn[aria-pressed="true"].ok{background:#1f6b47;border-color:#1f6b47;color:#ffffff}
+.odb-btn[aria-pressed="true"].err{background:#b83828;border-color:#b83828;color:#ffffff}
+.odb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -318,15 +557,17 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
   <div class="styles" role="radiogroup" aria-label="Styl wnętrz" id="styles"></div>
 </header>
 <main>
+  <div class="print-hdr"><span>Projekt Domu — karta robocza (ceny z 23.12.2026)</span><span>Wydruk z aplikacji</span></div>
   <section id="v-galeria" aria-labelledby="h-gal">
     <h1 id="h-gal">Galeria</h1>
     <p class="lead" id="gal-lead"></p>
-    <div id="render-status" class="panel rstat" hidden></div>
+    <div class="gal-tools" id="gal-tools"></div>
     <figure class="hero" id="hero"></figure>
     <div id="gal-rooms"></div>
     <h2>Bryła</h2>
     <div class="grid" id="gal-ext"></div>
     <div id="gal-cmp"></div>
+    <div id="render-status" class="panel rstat" style="margin-top:24px" hidden></div>
   </section>
   <section id="v-360" aria-labelledby="h-360" hidden>
     <h1 id="h-360">Panoramy 360°</h1>
@@ -354,6 +595,7 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
     <nav class="seg" aria-label="Dom" id="seg-pk"></nav>
     <p class="lead">Wymiary wg oryginalnego projektu, produkty i ceny z listy zakupów wybranego stylu.</p>
     <div class="roompick" id="floorpick" role="radiogroup" aria-label="Kondygnacja"></div>
+    <div class="pk-bar" id="pk-bar"></div>
     <details class="room" id="fin" style="margin-bottom:12px"></details>
     <div class="rooms" id="rooms" aria-live="polite"></div>
   </section>
@@ -372,11 +614,23 @@ footer{max-width:1440px;margin:32px auto 0;padding:16px;color:var(--text-3);font
     </div>
   </section>
   <section id="v-podsumowanie" aria-labelledby="h-sum" hidden>
-    <h1 id="h-sum">Koszty i część wspólna</h1>
+    <div class="view-hrow"><h1 id="h-sum">Koszty i część wspólna</h1><button type="button" class="btn-print" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drukuj / Zapisz PDF</button></div>
     <nav class="seg" aria-label="Dom" id="seg-sum"></nav>
     <div id="sum-body"></div>
   </section>
-  <section id="v-porownaj" aria-labelledby="h-cmp" hidden>
+  <section id="v-zakupy" aria-labelledby="h-zk" hidden>
+    <div class="view-hrow"><h1 id="h-zk">Lista zakupów</h1><button type="button" class="btn-print" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drukuj / Zapisz PDF</button></div>
+    <nav class="seg" aria-label="Dom" id="seg-zk"></nav>
+    <p class="lead">Zweryfikowane ceny, oceny klientów i dostępność z 23.12.2026. Odhaczaj kupione pozycje — postęp zapisuje się w pamięci telefonu.</p>
+    <div id="zk-body"></div>
+  </section>
+  <section id="v-budowa" aria-labelledby="h-bd" hidden>
+    <div class="view-hrow"><h1 id="h-bd">Budowa i wykonawczy</h1><button type="button" class="btn-print" data-print><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Drukuj / Zapisz PDF</button></div>
+    <nav class="seg" aria-label="Dom" id="seg-bd"></nav>
+    <p class="lead">Mobilna karta pomiarów kontrolnych na budowę (offline w pamięci telefonu) oraz zakres prac wykończeniowych dla ekip A–E.</p>
+    <div id="bd-body"></div>
+  </section>
+    <section id="v-porownaj" aria-labelledby="h-cmp" hidden>
     <h1 id="h-cmp">Porównanie stylów</h1>
     <nav class="seg" aria-label="Dom" id="seg-cmp"></nav>
     <p class="lead">Ten sam kadr w dwóch stylach. Po lewej styl wybrany u góry, po prawej ten, z którym porównujesz. Pod spodem wykończenia i różnica w koszcie.</p>
@@ -421,9 +675,11 @@ const ICONS = {
   pokoje:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h9V3M12 12v9"/></svg>',
   plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 11h7M11 4v7M15 20v-6h5"/></svg>',
   podsumowanie:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
-  porownaj:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg>'};
+  porownaj:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="5" width="8" height="14" rx="1.5"/></svg>',
+  zakupy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>',
+  budowa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>'};
 const VIEWS = [['galeria','Galeria'],['plan','Plan'],['360','360°'],['spacer','Spacer 3D'],['pokoje','Pomieszczenia']];
-const EXTRA = [['podsumowanie','Koszty'],['porownaj','Porównanie']], ALLV = VIEWS.concat(EXTRA), GROUP = ['pokoje','podsumowanie','porownaj'];
+const EXTRA = [['zakupy','Zakupy'],['podsumowanie','Koszty'],['porownaj','Porównanie'],['budowa','Budowa']], ALLV = VIEWS.concat(EXTRA), GROUP = ['pokoje','zakupy','podsumowanie','porownaj','budowa'];
 const DOT = {cm:'#d9ccb8', mo:'#c9a77c', ja:'#8b7d6b', sk:'#e8e4dc', il:'#5b5650', nk:'#b8aa98'};
 let M, st = localStorage.getItem('av-style') || 'cm', view = 'galeria', floor = 'parter', pano = null;
 try { M = await (await fetch('data/manifest.json', {cache:'no-cache'})).json(); }
@@ -433,7 +689,7 @@ const roomName = id => (M.rooms.find(r => r.id === id) || {}).name || id;
 // ---------- nawigacja
 const navHtml = VIEWS.map(([k, n]) => `<a href="#/${k}" data-v="${k}">${ICONS[k]}<span>${n}</span></a>`).join('');
 $('#nav').innerHTML = ALLV.map(([k, n]) => `<a href="#/${k}" data-v="${k}">${ICONS[k]}<span>${n}</span></a>`).join(''); $('#tabbar').innerHTML = navHtml;
-const SEG = [['pokoje','Pomieszczenia'],['podsumowanie','Koszty'],['porownaj','Porównanie']];
+const SEG = [['pokoje','Pomieszczenia'],['zakupy','Zakupy'],['podsumowanie','Koszty'],['porownaj','Porównanie'],['budowa','Budowa']];
 const segHtml = cur => SEG.map(([k, n]) => `<a href="#/${k}"${k === cur ? ' aria-current="page"' : ''}>${n}</a>`).join('');
 function renderStyles() {
   $('#styles').innerHTML = M.styles.map(s => {
@@ -450,12 +706,14 @@ function route() {
   for (const [k] of ALLV) $('#v-' + k).hidden = k !== view;
   document.querySelectorAll('#nav [data-v]').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('#tabbar [data-v]').forEach(a => { if (a.dataset.v === view || (a.dataset.v === 'pokoje' && GROUP.includes(view))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#seg-pk').innerHTML = segHtml('pokoje'); $('#seg-sum').innerHTML = segHtml('podsumowanie'); $('#seg-cmp').innerHTML = segHtml('porownaj');
+  $('#seg-pk').innerHTML = segHtml('pokoje'); $('#seg-zk').innerHTML = segHtml('zakupy'); $('#seg-sum').innerHTML = segHtml('podsumowanie'); $('#seg-cmp').innerHTML = segHtml('porownaj'); $('#seg-bd').innerHTML = segHtml('budowa');
   if (wantPr && !$('#pr').classList.contains('on')) prOpen(hq.get('styl') || 'all');
   if (view === '360') openPano();
   if (view === 'plan') { if (hq.get('room')) planSel = hq.get('room').replace('-', '/'); renderPlan(); }
   if (view === 'podsumowanie') renderSummary();
   if (view === 'porownaj') { if (hq.get('shot')) cmpShot = hq.get('shot'); if (hq.get('b')) cmpB = hq.get('b'); renderCompare(); }
+  if (view === 'zakupy') { if (hq.get('room')) { zkRoom = hq.get('room').replace('-', '/'); zkStage = 0; zkShop = 'all'; zkFlag = ''; } if (hq.get('stage')) { zkStyle = 'ms'; zkStage = +hq.get('stage') || 0; zkRoom = ''; zkShop = 'all'; zkFlag = ''; } renderZakupy(); }
+  if (view === 'budowa') renderBudowa();
   window.scrollTo(0, 0);
   if (view === 'pokoje' && hq.get('room')) focusRoom(hq.get('room').replace('-', '/'));
 }
@@ -497,15 +755,29 @@ function renderStatusNote() {
     const q = b.kolejka.length;
     const old = b.shownOld ? ` (w tym ${b.shownOld} już w galerii w poprzedniej wersji)` : '';
     return `<li><b>${esc(x.name)}</b> — gotowe: ${g}. W kolejce: ${q}${old}.</li>`; }).join('');
+  const doneN = rows.filter(r => r.status === 'gotowe').length;
   box.hidden = false;
-  box.innerHTML = `<h2>Status renderów</h2><p class="note-s">Gotowe to kadry przeliczone z nowym tynkiem, płytkami i balansem bieli. Pozostałe są w kolejce; część z nich jest już w galerii w poprzedniej wersji.</p><ul>${lis}</ul>`;
+  box.innerHTML = `<details><summary><span>Status renderów · gotowe ${doneN} / ${rows.length}</span><span class="tag num">${esc((M.generated || '').slice(0, 10))}</span></summary><p class="note-s">Gotowe to kadry przeliczone z nowym tynkiem, płytkami i balansem bieli. Pozostałe są w kolejce.</p><ul>${lis}</ul></details>`;
 }
 function renderGallery() {
-  const s = M.styles.find(x => x.code === st), fr = styleFrames();
+  const s = M.styles.find(x => x.code === st), allFr = styleFrames();
+  const favCountAll = Object.keys(favs).length;
+  const fr = galFavOnly ? allFr.filter(f => !!favs[favKey(st, f.shot)]) : allFr;
   $('#gal-lead').textContent = s.desc || '';
+  const gt = $('#gal-tools');
+  if (gt) {
+    gt.innerHTML = `<button type="button" class="zk-chip" id="gal-fav-f" aria-pressed="${galFavOnly}">Ulubione (${favCountAll})</button><button type="button" class="btn-quiet" id="gal-copy-fn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj ulubione i notatki</button><span class="bd-toast" id="gal-fn-msg" role="status" aria-live="polite"></span>`;
+    gt.onclick = async e => {
+      if (e.target.closest('#gal-fav-f')) { galFavOnly = !galFavOnly; renderGallery(); return; }
+      if (e.target.closest('#gal-copy-fn')) {
+        const ok = await copyTextWithFallback(formatFavsAndNotes());
+        const m = $('#gal-fn-msg'); if (m) { m.textContent = ok ? 'Skopiowano ulubione i notatki.' : 'Nie udało się skopiować.'; setTimeout(() => { if ($('#gal-fn-msg')) $('#gal-fn-msg').textContent = ''; }, 3000); }
+      }
+    };
+  }
   renderStatusNote();
   if (!fr.length) {
-    $('#hero').innerHTML = `<div class="empty" style="height:100%;display:grid;place-items:center;text-align:center">Rendery stylu ${esc(s.name)} są w kolejce. Pojawią się tutaj same, gdy będą gotowe. W tym czasie zobacz panoramy 360° i spacer 3D tego stylu.</div>`;
+    $('#hero').innerHTML = `<div class="empty" style="height:100%;display:grid;place-items:center;text-align:center">${galFavOnly ? 'Brak ulubionych kadrów w tym stylu. Dotknij ikony serca na dowolnym ujęciu, aby je zapisać.' : `Rendery stylu ${esc(s.name)} są w kolejce. Pojawią się tutaj same, gdy będą gotowe. W tym czasie zobacz panoramy 360° i spacer 3D tego stylu.`}</div>`;
     $('#hero').onclick = null;
   } else {
     const hi = heroIdx(fr, st), h = fr[hi];
@@ -517,13 +789,23 @@ function renderGallery() {
   let html = '';
   for (const [room, list] of Object.entries(byRoom)) {
     html += `<h2>${esc(roomName(room))} <span class="tag">${esc(room)}</span></h2><div class="grid">` +
-      list.map(([f, i]) => `<figure class="shot"><button data-i="${i}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '(min-width:900px) 33vw, 100vw')} alt="" loading="lazy" decoding="async" width="1600" height="1067"></button><figcaption><span>${esc(f.title)}</span></figcaption></figure>`).join('') + '</div>';
+      list.map(([f, i]) => { const fk = favKey(st, f.shot), isF = !!favs[fk]; return `<figure class="shot"><button type="button" class="fav-btn" data-fav="${esc(fk)}" data-fshot="${esc(f.shot)}" data-ftitle="${esc(f.title)}" data-froom="${esc(f.room)}" aria-pressed="${isF}" aria-label="${isF ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}: ${esc(f.title)}">${heartSvg}</button><button data-i="${i}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '(min-width:900px) 33vw, 100vw')} alt="" loading="lazy" decoding="async" width="1600" height="1067"></button><figcaption><span>${esc(f.title)}</span></figcaption></figure>`; }).join('') + '</div>';
   }
   const done = new Set(fr.map(f => f.room)), hasPano = id => Object.values(M.panos[st] || {}).some(p => p.room === id);
   const todo = M.rooms.filter(r => !done.has(r.id) && !['1/05','1/09','1/10','2/03','2/09','1/04'].includes(r.id));
   if (todo.length) html += `<h2>W kolejce renderów</h2><p class="lead">Fotorealistyczne kadry tych pomieszczeń pojawią się tutaj same. Pomieszczenia z dopiskiem „360°” mają już panoramę podglądową.</p><div class="pending">${todo.map(r => `<span>${esc(r.name)} · <span class="mono">${esc(r.id)}</span>${hasPano(r.id) ? ' · 360°' : ''}</span>`).join('')}</div>`;
   $('#gal-rooms').innerHTML = html;
-  $('#gal-rooms').onclick = e => { const b = e.target.closest('[data-i]'); if (b) openLb(fr, +b.dataset.i); };
+  $('#gal-rooms').onclick = e => {
+    const fb = e.target.closest('[data-fav]');
+    if (fb) {
+      e.stopPropagation();
+      const k = fb.dataset.fav;
+      if (favs[k]) delete favs[k];
+      else favs[k] = { style: st, styleName: s.name, shot: fb.dataset.fshot, title: fb.dataset.ftitle, room: fb.dataset.froom };
+      saveFavs(); renderGallery(); return;
+    }
+    const b = e.target.closest('[data-i]'); if (b) openLb(fr, +b.dataset.i);
+  };
   $('#gal-ext').innerHTML = M.exterior.length ? M.exterior.map((f, i) => `<figure class="shot"><button data-e="${i}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '(min-width:900px) 33vw, 100vw')} alt="" loading="lazy" decoding="async" width="1600" height="1067"></button><figcaption><span>${esc(f.title)}</span>${f.note ? `<small class="note">${esc(f.note)}</small>` : ''}</figcaption></figure>`).join('') : '<p class="empty">Rendery bryły w kolejce</p>';
   const C = (M.compare || []).filter(c => c.style === st);
   $('#gal-cmp').innerHTML = C.length ? `<h2>Przed i po poprawkach</h2><p class="lead">Przesuń, żeby porównać pierwszą wersję renderu z wersją po przeglądzie art directora</p><div class="grid">${C.map(c => `<figure class="shot"><div class="cmp" style="--x:50%"><img src="${esc(c.ta || c.after)}" alt="Po poprawkach: ${esc(c.title)}" loading="lazy"><img class="b" src="${esc(c.tb || c.before)}" alt="Przed: ${esc(c.title)}" loading="lazy"><span class="line"></span><span class="lbl" style="left:12px">Przed</span><span class="lbl" style="right:12px">Po</span><input type="range" min="0" max="100" value="50" aria-label="Porównanie: ${esc(c.title)}"></div><figcaption><span>${esc(c.title)}</span></figcaption></figure>`).join('')}</div>` : '';
@@ -644,6 +926,16 @@ $('#walk-go').onclick = () => { walkOn = true; renderWalk(); };
 const MAINROOMS = M.rooms;
 function renderFloorPick() { $('#floorpick').innerHTML = ['parter','poddasze'].map(f => `<button class="chip" role="radio" aria-checked="${f === floor}" data-fl="${f}">${f === 'parter' ? 'Parter' : 'Poddasze'}</button>`).join(''); }
 $('#floorpick').addEventListener('click', e => { const b = e.target.closest('[data-fl]'); if (b) { floor = b.dataset.fl; renderRooms(); } });
+function itemBadges(i) {
+  let out = '';
+  if (typeof i.rating === 'number') {
+    const cls = i.rating < 3.5 ? 'bad' : i.rating < 4.2 ? 'warn' : 'ok';
+    out += `<span class="badge ${cls}">${i.rating.toFixed(1).replace('.', ',')}/5${i.reviews ? ' (' + i.reviews + ')' : ''}</span>`;
+  }
+  if (i.avail === 'wycofany') out += '<span class="badge bad">wycofany</span>';
+  else if (i.avail === 'niedostepny') out += '<span class="badge warn">niedostępny</span>';
+  return out;
+}
 function renderRooms() {
   renderFloorPick();
   const F = (M.finishes || {})[st] || [], S = M.styles.find(x => x.code === st);
@@ -658,10 +950,35 @@ function renderRooms() {
       <dl class="facts"><dt>Powierzchnia</dt><dd class="num">${String(r.area).replace('.', ',')} m²</dd><dt>Wymiary</dt><dd>${esc(r.dims)}</dd><dt>Wysokość</dt><dd>${esc(r.h)}</dd>${r.windows?.length ? `<dt>Okna</dt><dd>${r.windows.map(esc).join('; ')}</dd>` : ''}</dl>
       ${rf.length ? `<div class="thumbs">${rf.map(f => `<button data-src="${esc(f.src)}" data-t="${esc(f.title)}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '132px')} alt="" loading="lazy" decoding="async" width="132" height="88"></button>`).join('')}</div>` : ''}
       ${!rf.length && !pts.length ? '<p class="room-wait">Render tego pomieszczenia jest w kolejce.</p>' : ''}
-      <div class="room-links">${pts.map(([k, p]) => `<a class="btn" href="#/360" data-goto="${k}">Panorama: ${esc(p.name)}</a>`).join('')}${r.plan ? `<a class="btn" href="${esc(r.plan)}" target="_blank" rel="noopener">Rzut pomieszczenia</a>` : ''}</div>
-      ${items.length ? `<details><summary><span>Produkty z listy · ${items.length}</span><span class="num">${total ? zl.format(total) : ''}</span></summary><ul class="plist">${items.map(i => `<li><span>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.product)}</a>` : esc(i.product)}</span><span class="num">${typeof i.sum === 'number' ? zl.format(i.sum) : ''}</span><span class="meta">${i.shared ? 'wspólne dla ' + i.shared.map(esc).join(', ') + ' · w pozycjach wspólnych · ' : ''}${esc(i.cat || '')}${i.qty ? ' · ' + esc(i.qty) + ' ' : ''}${typeof i.price === 'number' ? ' × ' + zl.format(i.price) : ''}${i.shop ? ' · ' + esc(i.shop) : ''}</span></li>`).join('')}</ul></details>` : '<p class="lead" style="margin:12px 0 0;font-size:14px">Brak pozycji przypisanych do tego pomieszczenia na liście zakupów</p>'}
+      <div class="room-links">${pts.map(([k, p]) => `<a class="btn" href="#/360" data-goto="${k}">Panorama: ${esc(p.name)}</a>`).join('')}<a class="btn" href="#/zakupy?room=${rid(r.id)}">Zakupy tego pokoju</a>${r.plan ? `<a class="btn" href="${esc(r.plan)}" target="_blank" rel="noopener">Rzut pomieszczenia</a>` : ''}</div>
+      ${items.length ? `<details><summary><span>Produkty z listy · ${items.length}</span><span class="num">${total ? zl.format(total) : ''}</span></summary><ul class="plist">${items.map(i => `<li><span>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.product)}</a>` : esc(i.product)}</span><span class="num">${typeof i.sum === 'number' ? zl.format(i.sum) : ''}</span><span class="meta">${i.shared ? 'wspólne dla ' + i.shared.map(esc).join(', ') + ' · w pozycjach wspólnych · ' : ''}${esc(i.cat || '')}${i.qty ? ' · ' + esc(i.qty) + ' ' : ''}${typeof i.price === 'number' ? ' × ' + zl.format(i.price) : ''}${i.shop ? ' · ' + esc(i.shop) : ''}${itemBadges(i)}</span></li>`).join('')}</ul></details>` : '<p class="lead" style="margin:12px 0 0;font-size:14px">Brak pozycji przypisanych do tego pomieszczenia na liście zakupów</p>'}
+      <details class="rm-note"${(roomNotes[r.id] || '').trim() ? ' open' : ''}>
+        <summary><span>Notatka do pokoju</span>${(roomNotes[r.id] || '').trim() ? '<span class="badge ok">Zapisano</span>' : '<span class="tag">Dodaj</span>'}</summary>
+        <label class="sr" for="rnote-${rid(r.id)}">Notatka dla pomieszczenia ${esc(r.name)}</label>
+        <textarea id="rnote-${rid(r.id)}" data-rnote="${esc(r.id)}" placeholder="Np. cieplejsze światło nad wyspą, sprawdzić fronty u stolarza…">${esc(roomNotes[r.id] || '')}</textarea>
+      </details>
     </article>`;
   }).join('') + commonCard(C);
+  const nNotes = Object.values(roomNotes).filter(v => String(v || '').trim()).length;
+  const pb = $('#pk-bar');
+  if (pb) {
+    pb.innerHTML = `<span class="tag">Notatki: ${nNotes} ${plural(nNotes, 'pokój', 'pokoje', 'pokoi')} · Ulubione: ${Object.keys(favs).length}</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="bd-toast" id="pk-fn-msg" role="status" aria-live="polite"></span><button type="button" class="btn-quiet" id="pk-copy-fn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj ulubione i notatki</button></div>`;
+    pb.onclick = async e => {
+      if (e.target.closest('#pk-copy-fn')) {
+        const ok = await copyTextWithFallback(formatFavsAndNotes());
+        const m = $('#pk-fn-msg'); if (m) { m.textContent = ok ? 'Skopiowano ulubione i notatki.' : 'Nie udało się skopiować.'; setTimeout(() => { if ($('#pk-fn-msg')) $('#pk-fn-msg').textContent = ''; }, 3000); }
+      }
+    };
+  }
+  $('#rooms').oninput = e => {
+    const ta = e.target.closest('[data-rnote]'); if (!ta) return;
+    const val = ta.value;
+    if (val.trim()) roomNotes[ta.dataset.rnote] = val; else delete roomNotes[ta.dataset.rnote];
+    saveNotes();
+    const n2 = Object.values(roomNotes).filter(v => String(v || '').trim()).length;
+    const tag = $('#pk-bar .tag');
+    if (tag) tag.textContent = `Notatki: ${n2} ${plural(n2, 'pokój', 'pokoje', 'pokoi')} · Ulubione: ${Object.keys(favs).length}`;
+  };
 }
 function commonCard(C) {
   const w = C._wspolne || []; if (!w.length) return '';
@@ -670,7 +987,7 @@ function commonCard(C) {
   const roomsSum = Object.entries(C).filter(([k]) => k[0] !== '_').reduce((a, [, v]) => a + v.filter(i => !i.shared).reduce((x, i) => x + (typeof i.sum === 'number' ? i.sum : 0), 0), 0);
   return `<article class="room" style="grid-column:1/-1"><div class="room-h"><h3>Cały dom i pozycje wspólne</h3><span class="tag">${w.length} poz.</span></div>
     <p class="lead" style="margin:0 0 8px;font-size:14px">Materiały, robocizna i drobnica, których nie da się przypisać do jednego pomieszczenia (drzwi, instalacje, farby, płytki, łazienki). Liczone raz, bez dubli w kartach pomieszczeń.</p>
-    ${Object.entries(by).map(([c, a]) => `<details><summary><span>${esc(c.charAt(0).toUpperCase() + c.slice(1))} · ${a.length}</span><span class="num">${zl.format(sum(a))}</span></summary><ul class="plist">${a.map(i => `<li><span>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.product)}</a>` : esc(i.product)}</span><span class="num">${typeof i.sum === 'number' ? zl.format(i.sum) : ''}</span><span class="meta">${esc(i.where || '')}${i.qty ? ' · ' + esc(i.qty) + ' ' : ''}${typeof i.price === 'number' ? ' × ' + zl.format(i.price) : ''}${i.shop ? ' · ' + esc(i.shop) : ''}</span></li>`).join('')}</ul></details>`).join('')}
+    ${Object.entries(by).map(([c, a]) => `<details><summary><span>${esc(c.charAt(0).toUpperCase() + c.slice(1))} · ${a.length}</span><span class="num">${zl.format(sum(a))}</span></summary><ul class="plist">${a.map(i => `<li><span>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.product)}</a>` : esc(i.product)}</span><span class="num">${typeof i.sum === 'number' ? zl.format(i.sum) : ''}</span><span class="meta">${esc(i.where || '')}${i.qty ? ' · ' + esc(i.qty) + ' ' : ''}${typeof i.price === 'number' ? ' × ' + zl.format(i.price) : ''}${i.shop ? ' · ' + esc(i.shop) : ''}${itemBadges(i)}</span></li>`).join('')}</ul></details>`).join('')}
     <dl class="facts" style="margin-top:12px"><dt>Pomieszczenia</dt><dd class="num">${zl.format(roomsSum)}</dd><dt>Pozycje wspólne</dt><dd class="num">${zl.format(sum(w))}</dd><dt>Razem (lista zakupów)</dt><dd class="num"><strong>${zl.format(C._razem || roomsSum + sum(w))}</strong></dd></dl></article>`;
 }
 $('#rooms').addEventListener('click', e => {
@@ -724,13 +1041,32 @@ function renderPlan() {
 function renderPlanCard() {
   const r = roomOf(planSel), c = $('#plan-card'); if (!r) { c.innerHTML = '<p class="empty">Wybierz pomieszczenie na rzucie</p>'; return; }
   const fr = styleFrames().filter(f => f.room === r.id), P = M.panos[st] || {}, pts = Object.entries(P).filter(([, p]) => p.room === r.id), tot = roomTotal(r.id), items = ((M.cards[st] || {})[r.id] || []).length;
-  const s = M.styles.find(x => x.code === st), others = M.styles.filter(x => x.code !== st && M.frames.some(f => f.style === x.code && f.room === r.id));
+  const s = M.styles.find(x => x.code === st);
   const cmpShotId = fr[0] && M.frames.filter(f => f.shot === fr[0].shot).length > 1 ? fr[0].shot : null;
+  const noteTxt = (roomNotes[r.id] || '').trim();
+  const winTxt = Array.isArray(r.windows) && r.windows.length ? r.windows.slice(0, 2).join('; ') : '';
+  const has3d = r.floor === 'parter' || pts.length > 0;
   c.innerHTML = `<div class="room-h"><h3>${esc(r.name)}</h3><span class="tag">${esc(r.id)}</span></div>
-    <dl class="facts"><dt>Powierzchnia</dt><dd class="num">${String(r.area).replace('.', ',')} m²</dd><dt>Styl</dt><dd>${esc(s.name)}</dd><dt>Koszt z listy</dt><dd class="num">${tot ? zl.format(tot) : 'bez pozycji w tym pomieszczeniu'}</dd>${items ? `<dt>Pozycje</dt><dd class="num">${items}</dd>` : ''}</dl>
-    ${fr.length ? `<button class="hero-s" data-lb="${esc(fr[0].src)}" data-t="${esc(fr[0].title)}" aria-label="Powiększ: ${esc(fr[0].title)}"><img ${IMG(fr[0], '(min-width:900px) 40vw, 100vw')} alt="" width="1600" height="1067" decoding="async"></button>` : `<p class="room-wait">Render tego pomieszczenia w stylu ${esc(s.name)} jest w kolejce.${pts.length ? ' Panorama podglądowa jest już dostępna.' : ''}</p>`}
-    ${fr.length > 1 ? `<div class="thumbs">${fr.slice(1).map(f => `<button data-lb="${esc(f.src)}" data-t="${esc(f.title)}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '132px')} alt="" loading="lazy" width="132" height="88"></button>`).join('')}</div>` : ''}
-    <div class="room-links">${pts.map(([k, p]) => `<a class="btn" href="#/360" data-goto="${k}">Panorama: ${esc(p.name)}</a>`).join('')}<a class="btn primary" href="#/pokoje?room=${rid(r.id)}">Karta pomieszczenia</a>${cmpShotId ? `<a class="btn" href="#/porownaj?shot=${cmpShotId}">Porównaj style</a>` : ''}</div>`;
+    <dl class="facts">
+      <dt>Powierzchnia</dt><dd class="num">${String(r.area).replace('.', ',')} m²</dd>
+      ${r.dims ? `<dt>Wymiary</dt><dd>${esc(r.dims)}</dd>` : ''}
+      ${r.h ? `<dt>Wysokość</dt><dd>${esc(r.h)}</dd>` : ''}
+      ${winTxt ? `<dt>Okna</dt><dd>${esc(winTxt)}</dd>` : ''}
+      <dt>Styl</dt><dd>${esc(s.name)}</dd>
+      <dt>Koszt z listy</dt><dd class="num">${tot ? zl.format(tot) : 'bez pozycji w tym pomieszczeniu'}</dd>
+      ${items ? `<dt>Pozycje</dt><dd class="num">${items}</dd>` : ''}
+    </dl>
+    ${noteTxt ? `<div class="plan-note" id="plan-note-box"><b>Twoja notatka do pokoju</b>${esc(noteTxt)}</div>` : ''}
+    ${fr.length ? `<button class="hero-s" data-lb="${esc(fr[0].src)}" data-t="${esc(fr[0].title)}" aria-label="Powiększ: ${esc(fr[0].title)}"><img ${IMG(fr[0], '(min-width:900px) 40vw, 100vw')} alt="" width="1600" height="1067" loading="lazy" decoding="async"></button>` : `<p class="room-wait">Render tego pomieszczenia w stylu ${esc(s.name)} jest w kolejce.${pts.length ? ' Panorama podglądowa jest już dostępna.' : ''}</p>`}
+    ${fr.length > 1 ? `<div class="thumbs">${fr.slice(1).map(f => `<button data-lb="${esc(f.src)}" data-t="${esc(f.title)}" aria-label="Powiększ: ${esc(f.title)}"><img ${IMG(f, '132px')} alt="" loading="lazy" decoding="async" width="132" height="88"></button>`).join('')}</div>` : ''}
+    <div class="room-links">
+      ${fr.length ? `<button type="button" class="btn primary" data-lb="${esc(fr[0].src)}" data-t="${esc(fr[0].title)}">Zobacz kadry (${fr.length})</button>` : `<a class="btn primary" href="#/pokoje?room=${rid(r.id)}">Zobacz kadry</a>`}
+      ${pts.length ? `<a class="btn" href="#/360" data-goto="${pts[0][0]}">Panorama 360°</a>` : ''}
+      ${has3d ? `<a class="btn" href="#/spacer">Spacer 3D</a>` : ''}
+      <a class="btn" href="#/zakupy?room=${rid(r.id)}">Zakupy tego pokoju</a>
+      <a class="btn" href="#/pokoje?room=${rid(r.id)}">Karta pokoju</a>
+      ${cmpShotId ? `<a class="btn" href="#/porownaj?shot=${cmpShotId}">Porównaj style</a>` : ''}
+    </div>`;
 }
 $('#planfloor').addEventListener('click', e => { const b = e.target.closest('[data-fl]'); if (!b) return; planFloor = b.dataset.fl; if (!M.plans[planFloor].rooms.some(r => r.id === planSel)) planSel = M.plans[planFloor].rooms[0].id; renderPlan(); });
 function pickRoom(id) { planSel = id; localStorage.setItem('av-plan-room', id); renderPlan(); }
@@ -746,6 +1082,228 @@ function focusRoom(id) {
   const el = document.getElementById('room-' + rid(id)); if (!el) return;
   el.querySelector('details')?.setAttribute('open', ''); el.scrollIntoView({block:'start'}); el.style.outline = '2px solid var(--accent)'; setTimeout(() => el.style.outline = '', 2400);
 }
+// ---------- Fala 4: kalkulator budżetu + kopia zapasowa localStorage
+const TRADE_SUBS = { A: 81893.98, B: 59354.16, C: 14657.76, D: 12994.68, E: 10875.38 };
+const BACKUP_KEYS = ['av-zk-bought', 'av-zk-pkg', 'av-zk-actual', 'av-bd-meas', 'av-bd-quotes', 'av-bd-odbior', 'av-budget-sim', 'av-bd-sched', 'av-favs', 'av-notes'];
+const loadActual = () => { try { return JSON.parse(localStorage.getItem('av-zk-actual') || '{}') || {}; } catch (e) { return {}; } };
+let zkActual = loadActual();
+const saveActual = () => { try { localStorage.setItem('av-zk-actual', JSON.stringify(zkActual)); } catch (e) {} };
+const loadOdbior = () => { try { return JSON.parse(localStorage.getItem('av-bd-odbior') || '{}') || {}; } catch (e) { return {}; } };
+let bdOdbior = loadOdbior();
+const saveOdbior = () => { try { localStorage.setItem('av-bd-odbior', JSON.stringify(bdOdbior)); } catch (e) {} };
+const loadFavs = () => { try { return JSON.parse(localStorage.getItem('av-favs') || '{}') || {}; } catch (e) { return {}; } };
+let favs = loadFavs(), galFavOnly = false;
+const saveFavs = () => { try { localStorage.setItem('av-favs', JSON.stringify(favs)); } catch (e) {} };
+const favKey = (styleCode, shot) => styleCode + ':' + shot;
+const heartSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4 4.8 13.5a4.8 4.8 0 0 1 6.8-6.8L12 7.1l.4-.4a4.8 4.8 0 0 1 6.8 6.8z"/></svg>';
+const loadNotes = () => { try { return JSON.parse(localStorage.getItem('av-notes') || '{}') || {}; } catch (e) { return {}; } };
+let roomNotes = loadNotes();
+const saveNotes = () => { try { localStorage.setItem('av-notes', JSON.stringify(roomNotes)); } catch (e) {} };
+const loadSched = () => { try { const o = JSON.parse(localStorage.getItem('av-bd-sched') || '{}') || {}; return { start: /^\d{4}-\d{2}-\d{2}$/.test(o.start || '') ? o.start : '2027-03-01', done: o.done && typeof o.done === 'object' ? o.done : {} }; } catch (e) { return { start: '2027-03-01', done: {} }; } };
+let bdSched = loadSched();
+const saveSched = () => { try { localStorage.setItem('av-bd-sched', JSON.stringify(bdSched)); } catch (e) {} };
+function formatFavsAndNotes() {
+  const lines = ['Ulubione kadry i notatki do projektu domu:'];
+  const fl = Object.values(favs);
+  lines.push(`\nUlubione kadry (${fl.length}):`);
+  if (!fl.length) lines.push('- (brak zapisanych kadrów)');
+  else for (const f of fl) lines.push(`- [${f.styleName}] ${f.title} (${f.room})`);
+  const nl = Object.entries(roomNotes).filter(([, v]) => String(v || '').trim());
+  lines.push(`\nNotatki do pomieszczeń (${nl.length}):`);
+  if (!nl.length) lines.push('- (brak notatek)');
+  else for (const [k, v] of nl) lines.push(`- ${k} (${roomName(k)}): ${v.trim()}`);
+  return lines.join('\n');
+}
+const loadBudgetSim = () => { try { const o = JSON.parse(localStorage.getItem('av-budget-sim') || '{}') || {}; return { kitchen: Math.min(70000, Math.max(35000, +o.kitchen || 50000)), bufferPct: Math.min(15, Math.max(0, o.bufferPct != null ? +o.bufferPct : 5)) }; } catch (e) { return { kitchen: 50000, bufferPct: 5 }; } };
+let budgetSim = loadBudgetSim();
+const saveBudgetSim = () => { try { localStorage.setItem('av-budget-sim', JSON.stringify(budgetSim)); } catch (e) {} };
+
+function getAppDeltas() {
+  const pkg = localStorage.getItem('av-zk-pkg') || 'base';
+  const pkgDelta = pkg === 'quality' ? 56.22 : (pkg === 'eco' ? -249.84 : 0);
+  const pkgLabel = pkg === 'quality' ? 'Jakość' : (pkg === 'eco' ? 'Oszczędny' : '');
+  let qRaw = {}; try { qRaw = JSON.parse(localStorage.getItem('av-bd-quotes') || '{}') || {}; } catch (e) {}
+  let qCount = 0, qDelta = 0;
+  for (const [k, sub] of Object.entries(TRADE_SUBS)) {
+    const raw = (qRaw[k] || {}).sel;
+    const v = parseFloat(String(raw || '').replace(/\s+/g, '').replace(',', '.'));
+    if (Number.isFinite(v) && v > 0) { qCount++; qDelta += (v - sub); }
+  }
+  let recCount = 0, recDelta = 0;
+  for (const e of Object.values(zkActual || {})) {
+    if (e && Number.isFinite(+e.v) && Number.isFinite(+e.p)) { recCount++; recDelta += (+e.v - +e.p); }
+  }
+  return { pkg, pkgDelta, pkgLabel, qCount, qDelta: Math.round(qDelta * 100) / 100, recCount, recDelta: Math.round(recDelta * 100) / 100 };
+}
+
+function renderBudgetCalc(S, sName) {
+  const el = $('#bsim-box'); if (!el) return;
+  const lab = S.breakdown;
+  const d = getAppDeltas();
+  const matProd = Math.round((lab.products + lab.materials + d.pkgDelta + d.recDelta) * 100) / 100;
+  const labourAdj = Math.round((lab.labour + d.qDelta) * 100) / 100;
+  const kitchen = budgetSim.kitchen;
+  const baseSub = matProd + labourAdj + kitchen;
+  const bufferVal = Math.round(baseSub * (budgetSim.bufferPct / 100));
+  const total = Math.round(baseSub + bufferVal);
+  const budget = S.budget || 550000;
+  const reserve = budget - total;
+  const denom = Math.max(budget, total);
+  const wP = (matProd / denom * 100).toFixed(1);
+  const wL = (labourAdj / denom * 100).toFixed(1);
+  const wK = (kitchen / denom * 100).toFixed(1);
+  const wB = (bufferVal / denom * 100).toFixed(1);
+  const z0 = n => zl0.format(Math.round(n));
+
+  const deltaBadges = [];
+  if (d.pkgDelta !== 0) deltaBadges.push(`<span class="badge ${d.pkgDelta <= 0 ? 'ok' : 'warn'}">Pakiet zamienników (${esc(d.pkgLabel)}): ${d.pkgDelta > 0 ? '+' : '−'}${zl.format(Math.abs(d.pkgDelta))}</span>`);
+  if (d.qCount > 0) deltaBadges.push(`<span class="badge ${d.qDelta <= 0 ? 'ok' : 'bad'}">Oferty ekip A–E (${d.qCount}/5): ${d.qDelta > 0 ? '+' : '−'}${z0(Math.abs(d.qDelta))}</span>`);
+  if (d.recCount > 0) deltaBadges.push(`<span class="badge ${d.recDelta <= 0 ? 'ok' : 'bad'}" id="bsim-rec-badge">Paragony vs plan (${d.recCount}): ${d.recDelta > 0 ? '+' : '−'}${zl.format(Math.abs(d.recDelta))}</span>`);
+
+  el.innerHTML = `
+    <div class="bsim-hd"><h3>Kalkulator scenariusza budżetu (${esc(sName)})</h3><span class="tag num">Limit ${z0(budget)}</span></div>
+    <div class="bsim-sliders">
+      <div class="bsim-ctl">
+        <label for="bsim-kit"><span>Kuchnia na wymiar</span><b id="bsim-kit-v">${z0(kitchen)}</b></label>
+        <input class="bsim-range" id="bsim-kit" type="range" min="35000" max="70000" step="1000" value="${kitchen}">
+      </div>
+      <div class="bsim-ctl">
+        <label for="bsim-buf"><span>Bufor na nieprzewidziane</span><b id="bsim-buf-v">${budgetSim.bufferPct}% (${z0(bufferVal)})</b></label>
+        <input class="bsim-range" id="bsim-buf" type="range" min="0" max="15" step="1" value="${budgetSim.bufferPct}">
+      </div>
+    </div>
+    ${deltaBadges.length ? `<div class="bsim-deltas">${deltaBadges.join('')}</div>` : ''}
+    <div class="bsim-stack" role="img" aria-label="Wykorzystanie budżetu ${Math.round(total / budget * 100)}%">
+      <span style="width:${wP}%;background:var(--accent-fill)"></span>
+      <span style="width:${wL}%;background:#6b7c6e"></span>
+      <span style="width:${wK}%;background:#b58b5a"></span>
+      <span style="width:${wB}%;background:var(--sep-2)"></span>
+    </div>
+    <div class="bsim-leg">
+      <span><i style="background:var(--accent-fill)"></i>Produkty i mat.: ${z0(matProd)}</span>
+      <span><i style="background:#6b7c6e"></i>Robocizna: ${z0(labourAdj)}</span>
+      <span><i style="background:#b58b5a"></i>Kuchnia: ${z0(kitchen)}</span>
+      <span><i style="background:var(--sep-2)"></i>Bufor: ${z0(bufferVal)}</span>
+    </div>
+    <div class="bsim-res">
+      <div><span style="font-size:13px;color:var(--text-2);display:block">Prognoza łączna</span><strong id="bsim-tot">${z0(total)}</strong></div>
+      <span class="badge ${reserve >= 0 ? 'ok' : 'bad'}" id="bsim-res-b" style="font-size:14px;padding:6px 12px">${reserve >= 0 ? 'Rezerwa: ' + z0(reserve) : 'Przekroczenie: ' + z0(Math.abs(reserve))}</span>
+    </div>`;
+
+  const onSlide = () => {
+    budgetSim.kitchen = +$('#bsim-kit').value;
+    budgetSim.bufferPct = +$('#bsim-buf').value;
+    saveBudgetSim();
+    renderBudgetCalc(S, sName);
+  };
+  $('#bsim-kit').oninput = onSlide;
+  $('#bsim-buf').oninput = onSlide;
+}
+
+function buildBackupPayload() {
+  const data = {};
+  for (const k of BACKUP_KEYS) {
+    const raw = localStorage.getItem(k);
+    if (raw != null) { try { data[k] = JSON.parse(raw); } catch (e) { data[k] = raw; } }
+  }
+  return { app: 'projekt-domu', version: 1, exportedAt: new Date().toISOString().slice(0, 10), data };
+}
+
+function restoreBackupPayload(rawText) {
+  let obj;
+  try { obj = JSON.parse(rawText); } catch (e) { return { ok: false, msg: 'Niepoprawny format JSON.' }; }
+  const d = obj && typeof obj === 'object' ? (obj.data && typeof obj.data === 'object' ? obj.data : obj) : null;
+  if (!d) return { ok: false, msg: 'Brak danych w pliku kopii.' };
+  let found = 0;
+  for (const k of BACKUP_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(d, k)) {
+      localStorage.setItem(k, typeof d[k] === 'string' ? d[k] : JSON.stringify(d[k]));
+      found++;
+    }
+  }
+  if (!found) return { ok: false, msg: 'Nie znaleziono obsługiwanych kluczy kopii.' };
+  zkBought = loadBought();
+  zkPkg = localStorage.getItem('av-zk-pkg') || 'base';
+  bdMeas = loadMeas();
+  bdQuotes = loadQuotes();
+  budgetSim = loadBudgetSim();
+  bdSched = loadSched();
+  zkActual = loadActual();
+  bdOdbior = loadOdbior();
+  favs = loadFavs();
+  roomNotes = loadNotes();
+  const nBought = Object.keys(zkBought).length;
+  const nActual = Object.keys(zkActual).length;
+  const nMeas = Object.values(bdMeas).filter(v => String(v || '').trim()).length;
+  const nQuotes = Object.values(bdQuotes).filter(q => q && (q.e1 || q.e2 || q.sel)).length;
+  const nOdb = Object.values(bdOdbior).filter(o => o && (o.st || (o.txt || '').trim())).length;
+  const nFavs = Object.keys(favs).length;
+  const nNotes = Object.values(roomNotes).filter(v => String(v || '').trim()).length;
+  return { ok: true, msg: `Przywrócono: ${nBought} zakupów, ${nActual} paragonów, ${nMeas} pomiarów, ${nQuotes} ofert ekip, ${nOdb} odbioru, ${nFavs} ulubionych, ${nNotes} notatek.` };
+}
+
+function backupPanelHtml(pfx) {
+  return `<details class="panel bk-panel" id="${pfx}-bk">
+    <summary><span>Kopia zapasowa danych (iPhone ↔ komputer)</span><span class="tag">JSON</span></summary>
+    <div class="bk-body">
+      <p class="note-s" style="margin:0">Przenieś odhaczone zakupy, pomiary z budowy, oferty ekip i ustawienia kalkulatora między urządzeniami. Dane zostają wyłącznie u Ciebie.</p>
+      <div class="bk-btns">
+        <button class="btn primary" type="button" data-bk-dl="1"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Pobierz kopię (.json)</button>
+        <button class="btn-quiet" type="button" data-bk-cp="1"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj kod kopii</button>
+        <label class="bk-file"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Wybierz plik .json<input type="file" accept=".json,application/json" data-bk-file="1"></label>
+      </div>
+      <div>
+        <label class="sr" for="${pfx}-bk-ta">Kod kopii JSON</label>
+        <textarea class="bk-ta" id="${pfx}-bk-ta" placeholder="Lub wklej tutaj kod kopii JSON i kliknij Przywróć dane…"></textarea>
+      </div>
+      <div class="bk-btns">
+        <button class="btn" type="button" data-bk-imp="${pfx}-bk-ta">Przywróć dane</button>
+        <span class="bd-toast" id="${pfx}-bk-msg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </details>`;
+}
+
+function wireBackupPanel(root, pfx, onRestored) {
+  const det = root.querySelector('#' + pfx + '-bk'); if (!det) return;
+  const setMsg = (txt, ok = true) => { const m = det.querySelector('#' + pfx + '-bk-msg'); if (m) { m.textContent = txt; m.style.color = ok ? 'var(--ok-tx)' : 'var(--bad-tx)'; } };
+  det.addEventListener('click', async e => {
+    if (e.target.closest('[data-bk-dl]')) {
+      const json = JSON.stringify(buildBackupPayload(), null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'projekt-domu-kopia-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setMsg('Pobrano plik kopii zapasowej.');
+      return;
+    }
+    if (e.target.closest('[data-bk-cp]')) {
+      const ok = await copyTextWithFallback(JSON.stringify(buildBackupPayload()));
+      setMsg(ok ? 'Skopiowano kod kopii do schowka.' : 'Nie udało się skopiować.', ok);
+      return;
+    }
+    const imp = e.target.closest('[data-bk-imp]');
+    if (imp) {
+      const ta = det.querySelector('#' + imp.dataset.bkImp);
+      const res = restoreBackupPayload(ta ? ta.value : '');
+      setMsg(res.msg, res.ok);
+      if (res.ok && onRestored) { setTimeout(() => { onRestored(res.msg); }, 50); }
+    }
+  });
+  det.addEventListener('change', e => {
+    const f = e.target.closest('[data-bk-file]'); if (!f || !f.files || !f.files[0]) return;
+    const rdr = new FileReader();
+    rdr.onload = () => {
+      const res = restoreBackupPayload(String(rdr.result || ''));
+      setMsg(res.msg, res.ok);
+      if (res.ok && onRestored) { setTimeout(() => { onRestored(res.msg); }, 50); }
+    };
+    rdr.readAsText(f.files[0]);
+  });
+}
+
 // ---------- koszty i część wspólna
 const catName = c => c.charAt(0).toUpperCase() + c.slice(1);
 function renderSummary() {
@@ -755,15 +1313,21 @@ function renderSummary() {
   const cats = Object.entries(S.by_cat).sort((a, b) => b[1] - a[1]), maxC = cats[0][1];
   const rooms = Object.keys(C).filter(k => k[0] !== '_').map(k => [k, roomTotal(k)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), maxR = rooms[0] ? rooms[0][1] : 1;
   const wsp = (C._wspolne || []).reduce((a, i) => a + (typeof i.sum === 'number' ? i.sum : 0), 0), roomsSum = rooms.reduce((a, x) => a + x[1], 0);
-  const styleTot = M.styles.map(x => [x, M.summary[x.code].total]).sort((a, b) => a[1] - b[1]), maxS = M.summary[st].budget;
+  const allStyles = M.styles.map(x => ({code: x.code, name: x.name, total: M.summary[x.code].total, clickable: true})); if (M.mojStyl) allStyles.push({code: 'ms', name: 'Mój styl (wybrany)', total: M.mojStyl.total, clickable: false}); const styleTot = allStyles.sort((a, b) => a.total - b.total), maxS = M.summary[st].budget;
   const ke = S.kitchen_est || [0, 0], z0 = n => zl0.format(Math.round(n)), rg = (a, b) => zl0.format(Math.round(a)).replace(/\s?zł$/, '') + ' – ' + z0(b), totLo = S.total + ke[0], totHi = S.total + ke[1], resLo = S.budget - totHi, resHi = S.budget - totLo;
-  $('#sum-body').innerHTML = `<p class="lead">Styl ${esc(s.name)}. Suma z list zakupów: produkty, materiały i robocizna w cenach z dnia sprawdzenia, razem z pozycjami wspólnymi, plus szacunek kuchni na wymiar.</p>
+  $('#sum-body').innerHTML = `<p class="lead">Styl ${esc(s.name)}. Produkty (${z0(lab.products)}), materiały pomocnicze (${z0(lab.materials)}) i robocizna śr. (${z0(lab.labour)}), plus szacunek kuchni na wymiar.</p>
+  <div class="sum-meta">
+    ${S.updated ? `<span class="badge ok">Ceny sprawdzone na żywo: ${esc(S.updated)}</span>` : ''}
+    ${S.discontinued ? `<span class="badge bad">Wycofane: ${S.discontinued}</span>` : ''}
+    ${S.low_rated ? `<span class="badge warn">Ocena &lt; 3,5/5: ${S.low_rated}</span>` : ''}
+  </div>
   <div class="stat-row">
-    <div class="stat wide hero"><div class="k">Razem wykończenie</div><div class="v">${rg(totLo, totHi)}</div><div class="d">rezerwa do sufitu ${z0(S.budget)}: ${rg(resLo, resHi)}</div></div>
+    <div class="stat wide stat-hero"><div class="k">Razem wykończenie</div><div class="v">${rg(totLo, totHi)}</div><div class="d">rezerwa do sufitu ${z0(S.budget)}: ${rg(resLo, resHi)}</div></div>
     <div class="stat wide"><div class="k">Lista zakupów</div><div class="v">${z0(S.total)}</div><div class="d">produkty, materiały i robocizna</div></div>
     <div class="stat wide"><div class="k">Kuchnia na wymiar</div><div class="v">${rg(ke[0], ke[1])}</div><div class="d">szacunek zabudowy, poza listą</div></div>
   </div>
-  <div class="panel" style="margin-top:12px"><div class="room-h"><h3>Budżet wykończenia ${z0(S.budget)}</h3><span class="tag num">${(totLo / S.budget * 100).toFixed(0)}–${(totHi / S.budget * 100).toFixed(0)}%</span></div>
+  <div class="bsim" id="bsim-box"></div>
+    <div class="panel" style="margin-top:12px"><div class="room-h"><h3>Budżet wykończenia ${z0(S.budget)}</h3><span class="tag num">${(totLo / S.budget * 100).toFixed(0)}–${(totHi / S.budget * 100).toFixed(0)}%</span></div>
     <div class="budget-bar" role="img" aria-label="Wykończenie to ${(totLo / S.budget * 100).toFixed(0)} do ${(totHi / S.budget * 100).toFixed(0)} procent budżetu ${z0(S.budget)}"><i style="width:${Math.min(100, totHi / S.budget * 100).toFixed(1)}%;background:var(--sep-2)"><b style="display:block;height:100%;width:${(S.total / totHi * 100).toFixed(1)}%;background:var(--accent-fill);border-radius:6px"></b></i></div>
     <p class="note-s" style="margin:0">Wyraźny odcinek to lista zakupów, przygaszony to zakres szacunku kuchni. Przy stawkach robocizny min–max sama lista wynosi ${rg(lo, hi)}. Szczegółowa wycena budowy jest poza tym budżetem.</p></div>
   <div class="sum-grid">
@@ -774,11 +1338,13 @@ function renderSummary() {
         <ul class="bars" style="margin-top:8px">${rooms.map(([k, v]) => `<li><a href="#/pokoje?room=${rid(k)}">${esc(k)} · ${esc(SHORT[k] || roomName(k))}</a><span class="num">${zl.format(v)}</span><span class="b"><i style="width:${(v / maxR * 100).toFixed(1)}%"></i></span></li>`).join('')}
         <li><a href="#/pokoje">Cały dom i pozycje wspólne</a><span class="num">${zl.format(wsp)}</span><span class="b"><i style="width:${Math.min(100, wsp / maxR * 100).toFixed(1)}%"></i></span></li></ul>
         <p class="note-s">Pomieszczenia razem ${zl.format(roomsSum)}, pozycje wspólne ${zl.format(wsp)}. Pozycje przypisane do kilku pomieszczeń liczone są raz.</p></div>
-      <div class="panel"><div class="room-h"><h3>Style wg kosztu</h3></div>
-        <ul class="bars" style="margin-top:8px">${styleTot.map(([x, v]) => `<li class="${x.code === st ? 'cur' : ''}"><a href="#/podsumowanie" data-st="${x.code}">${esc(x.name)}</a><span class="num n">${zl.format(v)}</span><span class="b"><i style="width:${(v / maxS * 100).toFixed(1)}%"></i></span></li>`).join('')}</ul>
-        <p class="note-s">Słupki odniesione do budżetu ${zl.format(maxS)}.</p></div>
+      <div class="panel"><div class="room-h"><h3>Wszystkie 7 stylów wg kosztu</h3><span class="tag">23.12.2026</span></div>
+        <ul class="bars" style="margin-top:8px">${styleTot.map(x => `<li class="${x.code === st ? 'cur' : x.code === 'ms' ? 'top' : ''}">${x.clickable ? `<a href="#/podsumowanie" data-st="${x.code}">${esc(x.name)}</a>` : `<span><strong>${esc(x.name)}</strong></span>`}<span class="num n">${zl.format(x.total)}</span><span class="b"><i style="width:${(x.total / maxS * 100).toFixed(1)}%"></i></span></li>`).join('')}</ul>
+        <p class="note-s">Lista zakupów bez kuchni na wymiar (36–57 tys. zł). Słupki odniesione do budżetu ${zl.format(maxS)}${M.mojStyl ? `. Mój styl z kuchnią 50 tys. zł: ${z0(M.mojStyl.total + 50000)} (zapas ${z0(maxS - M.mojStyl.total - 50000)}).` : '.'}</p></div>
     </div></div>
-  <p class="note-s">${S.verified != null ? `${S.verified} pozycji z cenami sprawdzonymi w sklepie${S.unverified ? `, ${S.unverified} do potwierdzenia` : ''}. ` : ''}Ceny orientacyjne, wizualizacja wg oryginalnego projektu.</p>`;
+  <p class="note-s">${S.verified != null ? `${S.verified} pozycji z cenami sprawdzonymi w sklepie${S.unverified ? `, ${S.unverified} do potwierdzenia` : ''}. ` : ''}Ceny orientacyjne, wizualizacja wg oryginalnego projektu.</p>${backupPanelHtml('sum')}`;
+  renderBudgetCalc(S, s.name);
+  wireBackupPanel($('#sum-body'), 'sum', msg => { renderSummary(); const d = $('#sum-bk'); if (d) { d.open = true; const m = $('#sum-bk-msg'); if (m) m.textContent = msg; } });
 }
 $('#sum-body').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { e.preventDefault(); st = b.dataset.st; localStorage.setItem('av-style', st); renderAll(); } });
 // ---------- porównanie stylów
@@ -791,8 +1357,9 @@ function renderCompare() {
   const avail = M.styles.filter(x => M.frames.some(f => f.shot === cmpShot && f.style === x.code));
   if (!cmpB || cmpB === A || !M.styles.some(x => x.code === cmpB)) cmpB = (avail.find(x => x.code !== A) || M.styles.find(x => x.code !== A)).code;
   const sA = M.styles.find(x => x.code === A), sB = M.styles.find(x => x.code === cmpB);
-  $('#cmp-ctl').innerHTML = `<label>Kadr<select id="cmp-shot">${shots.map(k => `<option value="${k}"${k === cmpShot ? ' selected' : ''}>${esc(fo(k).title)}</option>`).join('')}</select></label>
-    <label>Porównaj ze stylem<select id="cmp-b">${M.styles.filter(x => x.code !== A).map(x => `<option value="${x.code}"${x.code === cmpB ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`;
+  $('#cmp-ctl').innerHTML = `<label>Styl A (lewa strona)<select id="cmp-a">${M.styles.map(x => `<option value="${x.code}"${x.code === A ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <label>Styl B (prawa strona)<select id="cmp-b">${M.styles.filter(x => x.code !== A).map(x => `<option value="${x.code}"${x.code === cmpB ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <label>Kadr pomieszczenia<select id="cmp-shot">${shots.map(k => `<option value="${k}"${k === cmpShot ? ' selected' : ''}>${esc(fo(k).title)}</option>`).join('')}</select></label>`;
   const side = (x) => { const f = M.frames.find(q => q.shot === cmpShot && q.style === x.code);
     return f ? `<figure><button data-lbc="${esc(f.src)}" data-t="${esc(f.title + ' – ' + x.name)}" aria-label="Powiększ: ${esc(f.title)}, styl ${esc(x.name)}"><img ${IMG(f, '(min-width:720px) 50vw, 100vw')} alt="${esc(f.title)}, styl ${esc(x.name)}" width="1600" height="1067" decoding="async"></button><figcaption><b style="font-weight:500">${esc(x.name)}</b><span class="tag">${esc(f.room)}</span></figcaption></figure>`
       : `<figure><div class="wait">Ten kadr w stylu ${esc(x.name)} jest w kolejce renderów</div><figcaption><b style="font-weight:500">${esc(x.name)}</b></figcaption></figure>`; };
@@ -801,8 +1368,14 @@ function renderCompare() {
   const tA = M.summary[A].total, tB = M.summary[cmpB].total, dif = tB - tA;
   const fA = M.frames.find(q => q.shot === cmpShot && q.style === A), fB = M.frames.find(q => q.shot === cmpShot && q.style === cmpB), canSlide = !!(fA && fB);
   const mode = canSlide ? cmpMode : 'side';
-  const slider = canSlide ? `<div class="cslide" id="cslide" role="group" aria-label="Porównanie: ${esc(sA.name)} po lewej, ${esc(sB.name)} po prawej"><img src="${esc(fB.mini)}" alt="${esc(fB.title)}, styl ${esc(sB.name)}" decoding="async"><img class="ca" src="${esc(fA.mini)}" alt="${esc(fA.title)}, styl ${esc(sA.name)}" decoding="async"><span class="nm l">${esc(sA.name)}</span><span class="nm r">${esc(sB.name)}</span><div class="hd" id="cs-h" role="slider" tabindex="0" aria-label="Suwak porównania" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% – ${esc(sA.name)}, reszta – ${esc(sB.name)}"><i aria-hidden="true">↔</i></div></div>` : '';
-  $('#cmp-body').innerHTML = `${canSlide ? `<div class="seg cmp-mode" role="group" aria-label="Sposób porównania"><button type="button" data-cm="slide" aria-pressed="${mode === 'slide'}">Suwak</button><button type="button" data-cm="side" aria-pressed="${mode === 'side'}">Obok siebie</button></div>` : ''}${mode === 'slide' ? slider : `<div class="cmp2">${side(sA)}${side(sB)}</div>`}
+  const slider = canSlide ? `<div class="cslide" id="cslide" role="group" aria-label="Porównanie: ${esc(sA.name)} po lewej, ${esc(sB.name)} po prawej"><img src="${esc(fB.mini)}" alt="${esc(fB.title)}, styl ${esc(sB.name)}" decoding="async"><img class="ca" src="${esc(fA.mini)}" alt="${esc(fA.title)}, styl ${esc(sA.name)}" decoding="async"><span class="nm l">${esc(sA.name)}</span><span class="nm r">${esc(sB.name)}</span><div class="hd" id="cs-h" role="slider" tabindex="0" aria-label="Suwak porównania" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% – ${esc(sA.name)}, reszta – ${esc(sB.name)}"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></i></div></div>` : '';
+  const cmpRoom = (fA || fB || fo(cmpShot) || {}).room || '';
+  const panoPt = Object.entries(M.panos[A] || {}).find(([, p]) => p.room === cmpRoom)?.[0] || '';
+  const difWord = dif === 0 ? 'identyczny koszt co' : (dif > 0 ? `+${zl0.format(Math.round(dif))} drożej niż` : `−${zl0.format(Math.round(Math.abs(dif)))} taniej niż`);
+  const difCls = dif <= 0 ? 'ok' : 'warn';
+  const fkA = favKey(A, cmpShot), isFA = !!favs[fkA], fkB = favKey(cmpB, cmpShot), isFB = !!favs[fkB];
+  const roomBtns = cmpRoom ? `<div class="room-links" style="margin-top:12px"><button type="button" class="btn" data-cfav="${esc(fkA)}" data-cs="${esc(A)}" data-csn="${esc(sA.name)}" data-cshot="${esc(cmpShot)}" data-ct="${esc((fA||fo(cmpShot)).title)}" data-cr="${esc(cmpRoom)}" aria-pressed="${isFA}">${isFA ? 'W ulubionych: ' : 'Ulubione: '}${esc(sA.name)}</button><button type="button" class="btn" data-cfav="${esc(fkB)}" data-cs="${esc(cmpB)}" data-csn="${esc(sB.name)}" data-cshot="${esc(cmpShot)}" data-ct="${esc((fB||fo(cmpShot)).title)}" data-cr="${esc(cmpRoom)}" aria-pressed="${isFB}">${isFB ? 'W ulubionych: ' : 'Ulubione: '}${esc(sB.name)}</button>${panoPt ? `<a class="btn" href="#/360" data-goto="${esc(panoPt)}">Otwórz 360° tego pokoju</a>` : ''}<a class="btn" href="#/zakupy?room=${rid(cmpRoom)}">Zakupy tego pokoju (${esc(cmpRoom)})</a></div>` : '';
+  $('#cmp-body').innerHTML = `<div class="cmp-top">${canSlide ? `<div class="seg cmp-mode" style="margin:0" role="group" aria-label="Sposób porównania"><button type="button" data-cm="slide" aria-pressed="${mode === 'slide'}">Suwak</button><button type="button" data-cm="side" aria-pressed="${mode === 'side'}">Obok siebie</button></div>` : ''}<span class="badge ${difCls}" id="cmp-dif-badge">${esc(sB.name)}: ${difWord} ${esc(sA.name)}</span></div>${mode === 'slide' ? slider : `<div class="cmp2">${side(sA)}${side(sB)}</div>`}${roomBtns}
     <div class="panel" style="margin-top:12px"><div class="room-h"><h3>Koszt z listy zakupów</h3></div>
       <dl class="facts"><dt>${esc(sA.name)}</dt><dd class="num">${zl.format(tA)}</dd><dt>${esc(sB.name)}</dt><dd class="num">${zl.format(tB)}</dd><dt>Różnica</dt><dd class="num"><strong>${dif >= 0 ? '+' : '−'}${zl.format(Math.abs(dif))}</strong> dla stylu ${esc(sB.name)}</dd></dl></div>
     <div class="panel" style="margin-top:12px"><div class="room-h"><h3>Wykończenia</h3></div><div class="tbl-scroll"><table class="ftab"><thead><tr><th scope="col"><span class="sr">Element</span></th><th scope="col">${esc(sA.name)}</th><th scope="col">${esc(sB.name)}</th></tr></thead><tbody>
@@ -814,7 +1387,7 @@ $('#cmp-ctl').addEventListener('change', e => {
   if (e.target.id === 'cmp-a') { st = e.target.value; localStorage.setItem('av-style', st); renderAll(); return; }
   renderCompare();
 });
-$('#cmp-body').addEventListener('click', e => { const cm = e.target.closest('[data-cm]'); if (cm) { cmpMode = cm.dataset.cm; localStorage.setItem('av-cmp-mode', cmpMode); renderCompare(); return; }
+$('#cmp-body').addEventListener('click', e => { const gt = e.target.closest('[data-goto]'); if (gt) { curPt = gt.dataset.goto; localStorage.setItem('av-pt', curPt); return; } const cf = e.target.closest('[data-cfav]'); if (cf) { const k = cf.dataset.cfav; if (favs[k]) delete favs[k]; else favs[k] = { style: cf.dataset.cs, styleName: cf.dataset.csn, shot: cf.dataset.cshot, title: cf.dataset.ct, room: cf.dataset.cr }; saveFavs(); renderCompare(); return; } const cm = e.target.closest('[data-cm]'); if (cm) { cmpMode = cm.dataset.cm; localStorage.setItem('av-cmp-mode', cmpMode); renderCompare(); return; }
   if (e.target.closest('#cslide')) return; const b = e.target.closest('[data-lbc]'); if (!b) return; const list = [...$('#cmp-body').querySelectorAll('[data-lbc]')].map(x => ({src:x.dataset.lbc, title:x.dataset.t})); openLb(list, list.findIndex(x => x.src === b.dataset.lbc)); });
 
 // ---------- prezentacja (pokaz kadrów: otwarcie → per styl: karta stylu, najlepsze kadry z opisem, koszt → zakończenie)
@@ -894,6 +1467,642 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && $('
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) navigator.serviceWorker.register('sw.js').catch(() => {});
 const offl = () => $('#offline').classList.toggle('on', !navigator.onLine); addEventListener('online', offl); addEventListener('offline', offl); offl();
 
+
+// ---------- zakupy (Fala 3: 1-rzędowy pasek stylów, symulator pakietów, eksport koszyka, deep-link pokoju)
+let ZK = null, zkStyle = localStorage.getItem('av-zk-style') || 'ms', zkStage = 0, zkShop = 'all', zkFlag = '', zkUnbought = false, zkQuery = '', zkRoom = '', zkPkg = localStorage.getItem('av-zk-pkg') || 'base', zkTimer = null;
+const loadBought = () => { try { return JSON.parse(localStorage.getItem('av-zk-bought') || '{}') || {}; } catch (e) { return {}; } };
+let zkBought = loadBought();
+const saveBought = () => { try { localStorage.setItem('av-zk-bought', JSON.stringify(zkBought)); } catch (e) {} };
+
+// Mapowanie 5 słabo ocenianych pozycji „Mój styl” dla symulatora pakietów (opcja 0 = A, opcja 1 = B)
+const PKG_MAP = {
+  quality: { ms_4a18aa610c: 0, ms_3a6a5b61d3: 0, ms_6bbcd0504d: 0, ms_4adb8364b9: 0, ms_613d709aec: 0 },
+  eco:     { ms_4a18aa610c: 0, ms_3a6a5b61d3: 0, ms_6bbcd0504d: 0, ms_4adb8364b9: 1, ms_613d709aec: 1 },
+};
+
+function effectiveItem(x) {
+  if (zkStyle !== 'ms' || zkPkg === 'base' || !x.alt || !PKG_MAP[zkPkg]) return x;
+  const optIdx = PKG_MAP[zkPkg][x.id];
+  if (optIdx == null || !x.alt.options[optIdx]) return x;
+  const o = x.alt.options[optIdx];
+  const newSum = Math.round(x.qty * o.price * 100) / 100;
+  const mR = String(o.rating || '').match(/([0-9]+[.,][0-9]+)/);
+  const newRating = mR ? parseFloat(mR[1].replace(',', '.')) : null;
+  return {
+    ...x,
+    product: o.label.replace(/^[AB12]\.\s*/, ''),
+    shopGroup: o.shop === 'IKEA' || o.shop === 'Castorama' || o.shop === 'OBI' || o.shop === 'MediaMarkt' ? o.shop : 'Specjalistyczne',
+    shop: o.shop,
+    price: o.price,
+    sum: newSum,
+    rating: newRating,
+    reviews: null,
+    url: o.url,
+    swapped: true,
+    origProduct: x.product,
+    origSum: x.sum,
+    swapDiff: o.diff,
+  };
+}
+
+async function copyTextWithFallback(txt) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; }
+  } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+
+async function ensureZk() {
+  if (ZK) return ZK;
+  const r = await fetch('data/zakupy-app.json', {cache:'no-cache'});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  ZK = await r.json();
+  return ZK;
+}
+
+function renderZakupy() {
+  const box = $('#zk-body'); if (!box) return;
+  if (!ZK) {
+    box.innerHTML = '<p class="empty">Wczytuję listę zakupów…</p>';
+    ensureZk().then(() => { if (view === 'zakupy') renderZakupy(); }).catch(() => {
+      box.innerHTML = '<p class="empty">Nie udało się wczytać danych zakupowych (data/zakupy-app.json). Odśwież stronę.</p>';
+    });
+    return;
+  }
+  const styleKeys = ['ms', ...M.styles.map(s => s.code).filter(c => ZK.styles[c])];
+  if (!ZK.styles[zkStyle]) zkStyle = 'ms';
+  const S = ZK.styles[zkStyle];
+  const allItems = (S.items || []).map(effectiveItem);
+  const totalCount = allItems.length;
+  const totalSum = Math.round(allItems.reduce((a, x) => a + x.sum, 0) * 100) / 100;
+  const boughtItems = allItems.filter(x => zkBought[x.id]);
+  const boughtCount = boughtItems.length;
+  const spentSum = Math.round(boughtItems.reduce((a, x) => a + x.sum, 0) * 100) / 100;
+  const leftSum = Math.max(0, Math.round((totalSum - spentSum) * 100) / 100);
+  const pct = totalCount ? Math.round((boughtCount / totalCount) * 100) : 0;
+
+  const q = zkQuery.trim().toLowerCase();
+  const filtered = allItems.filter(x => {
+    if (zkRoom && !(x.room || '').includes(zkRoom)) return false;
+    if (zkStage && x.stage !== zkStage) return false;
+    if (zkShop !== 'all' && x.shopGroup !== zkShop) return false;
+    if (zkFlag === 'wycofany' && x.avail !== 'wycofany') return false;
+    if (zkFlag === 'low' && !(typeof x.rating === 'number' && x.rating < 3.5)) return false;
+    if (zkUnbought && zkBought[x.id]) return false;
+    if (q) {
+      const hay = (x.product + ' ' + (x.sku || '') + ' ' + (x.room || '') + ' ' + (x.shop || '') + ' ' + (x.cat || '')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const filtSum = Math.round(filtered.reduce((a, x) => a + x.sum, 0) * 100) / 100;
+  const wycCount = allItems.filter(x => x.avail === 'wycofany').length;
+  const lowCount = allItems.filter(x => typeof x.rating === 'number' && x.rating < 3.5).length;
+
+  const stylePills = styleKeys.map(k => {
+    const o = ZK.styles[k];
+    return `<button class="zk-chip" role="radio" aria-checked="${k === zkStyle}" data-zst="${k}">${esc(o.name)}${k === 'ms' ? ' (4 etapy)' : ''}</button>`;
+  }).join('');
+
+  const simHtml = zkStyle === 'ms' ? `
+    <div class="zk-sim">
+      <div class="zk-sim-hd"><b>Symulator pakietu zamienników (5 słabych pozycji)</b><span>Suma listy: <b>${zl.format(totalSum)}</b></span></div>
+      <div class="zk-sim-seg" role="group" aria-label="Pakiet zamienników">
+        <button type="button" aria-pressed="${zkPkg === 'base'}" data-zpkg="base">Obecna lista</button>
+        <button type="button" aria-pressed="${zkPkg === 'quality'}" data-zpkg="quality">Jakość +56 zł</button>
+        <button type="button" aria-pressed="${zkPkg === 'eco'}" data-zpkg="eco">Oszczędny −250 zł</button>
+      </div>
+    </div>` : '';
+
+  const stageChips = [
+    [0, 'Wszystkie etapy'],
+    [1, 'Etap 1'],
+    [2, 'Etap 2'],
+    [3, 'Etap 3'],
+    [4, 'Etap 4'],
+  ].map(([n, lbl]) => `<button class="zk-chip" aria-pressed="${zkStage === n}" data-zstage="${n}">${lbl}</button>`).join('');
+
+  const shopChips = ['all', ...(ZK.shopGroups || [])].map(sg =>
+    `<button class="zk-chip" aria-pressed="${zkShop === sg}" data-zshop="${esc(sg)}">${sg === 'all' ? 'Wszystkie sklepy' : esc(sg)}</button>`
+  ).join('');
+
+  const roomPillHtml = zkRoom ? `<button type="button" class="zk-room-pill" id="zk-room-x" aria-label="Usuń filtr pokoju ${esc(zkRoom)}">Pokój: ${esc(zkRoom)} (${esc(roomName(zkRoom))}) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>` : '';
+
+  const itemsHtml = filtered.length ? filtered.map(x => {
+    const on = !!zkBought[x.id];
+    const badges = [];
+    if (x.swapped) badges.push(`<span class="badge ok">Zamiennik (${esc(x.swapDiff)})</span>`);
+    if (x.room) badges.push(`<span class="tag">${esc(x.room)}</span>`);
+    badges.push(`<span class="badge neu">${esc(x.shopGroup)}</span>`);
+    if (x.stage) badges.push(`<span class="badge neu">Etap ${x.stage}</span>`);
+    if (x.sku && !x.swapped) badges.push(`<span class="tag">SKU ${esc(x.sku)}</span>`);
+    if (typeof x.rating === 'number') {
+      const cls = x.rating < 3.5 ? 'bad' : (x.rating < 4.3 ? 'warn' : 'ok');
+      badges.push(`<span class="badge ${cls}">${x.rating.toFixed(1).replace('.', ',')}/5${x.reviews ? ' (' + x.reviews + ')' : ''}</span>`);
+    }
+    if (x.avail === 'wycofany' && !x.swapped) badges.push('<span class="badge bad">Wycofany</span>');
+    else if (x.avail === 'niedostepny' && !x.swapped) badges.push('<span class="badge warn">Chwilowo brak</span>');
+
+    const titleEl = x.url
+      ? `<a class="zk-title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.product)}</a>`
+      : `<span class="zk-title">${esc(x.product)}</span>`;
+
+    const swapNote = x.swapped ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px">Zamiast: ${esc(x.origProduct)} (${zl.format(x.origSum)})</div>` : '';
+
+    const altHtml = x.alt && !x.swapped ? `<details class="zk-alt"><summary><span>Proponowany zamiennik (${x.alt.options.length})</span><span class="badge warn">${esc(x.alt.reason)}</span></summary><div class="zk-alt-list">${x.alt.options.map(o => `<div class="zk-alt-opt"><div class="zk-alt-head"><b>${esc(o.label)}</b><span class="zk-alt-diff">${zl.format(o.price)} · ${esc(o.diff)}</span></div><p class="zk-alt-note">${esc(o.shop)} · ${esc(o.rating)} — ${esc(o.note)}</p><a class="zk-alt-link" href="${esc(o.url)}" target="_blank" rel="noopener">Otwórz w sklepie <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v6H4V6h6"/></svg></a></div>`).join('')}</div></details>` : '';
+
+    const act = zkActual[x.id];
+    const actVal = act && Number.isFinite(+act.v) ? String(act.v) : '';
+    const actDiff = actVal !== '' ? Math.round((+actVal - x.sum) * 100) / 100 : null;
+    const actBadge = actDiff == null ? '' : (actDiff <= 0 ? `<span class="badge ok">Oszczędność: −${zl.format(Math.abs(actDiff))}</span>` : `<span class="badge bad">Ponad plan: +${zl.format(actDiff)}</span>`);
+    const payHtml = (on || actVal !== '') ? `<div class="zk-act-pay"><label for="zk-pay-${esc(x.id)}">Zapłacono [zł]</label><input class="zk-input zk-pay-in" id="zk-pay-${esc(x.id)}" type="number" step="0.01" inputmode="decimal" data-zpay="${esc(x.id)}" data-zplan="${x.sum}" placeholder="${x.sum.toFixed(2)}" value="${esc(actVal)}"><span class="zk-pay-diff" id="zk-pd-${esc(x.id)}">${actBadge}</span></div>` : '';
+    return `<article class="zk-item${on ? ' bought' : ''}${x.swapped ? ' swapped' : ''}" data-zid="${esc(x.id)}"><div class="zk-row"><button class="zk-chk" type="button" aria-pressed="${on}" aria-label="Oznacz jako kupione: ${esc(x.product)}" data-zchk="${esc(x.id)}"><span class="zk-box">${on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}</span></button><div class="zk-body">${titleEl}${swapNote}<div class="zk-meta">${badges.join('')}</div></div><div class="zk-price"><div class="zk-sum">${zl.format(x.sum)}</div><div class="zk-unit">${x.qty} ${esc(x.unit)} × ${zl.format(x.price)}</div></div></div>${payHtml}${altHtml}</article>`;
+  }).join('') : '<p class="empty">Brak pozycji spełniających wybrane filtry.</p>';
+
+  box.innerHTML = `
+    <div class="zk-styles" role="radiogroup" aria-label="Styl listy zakupów">${stylePills}</div>
+    <div class="zk-prog" aria-live="polite">
+      <div class="zk-prog-top">
+        <div class="zk-prog-nums">Kupiono ${boughtCount} / ${totalCount} poz. (${pct}%)</div>
+        <div class="zk-prog-sub">Wydano ${zl.format(spentSum)} · Zostało ${zl.format(leftSum)}</div>
+      </div>
+      <div class="zk-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Postęp zakupów"><i style="width:${pct}%"></i></div>
+      <div class="zk-real-bar" id="zk-real-bar"></div>
+      ${boughtCount ? '<div style="margin-top:10px;display:flex;justify-content:flex-end"><button class="btn-quiet" type="button" id="zk-clear">Wyczyść odhaczone</button></div>' : ''}
+    </div>
+    ${simHtml}
+    <div class="zk-filters">
+      ${roomPillHtml ? `<div>${roomPillHtml}</div>` : ''}
+      <div class="zk-search-wrap">
+        <label class="sr" for="zk-q">Szukaj w liście zakupów</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="zk-input" id="zk-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Szukaj produktu, SKU lub pokoju" value="${esc(zkQuery)}">
+      </div>
+      <div class="zk-chips" aria-label="Etap budowy">${stageChips}</div>
+      <div class="zk-chips" aria-label="Sklep">${shopChips}</div>
+      <div class="zk-chips" aria-label="Szybkie filtry">
+        <button class="zk-chip" aria-pressed="${zkFlag === 'wycofany'}" data-zflag="wycofany">Wycofane (${wycCount})</button>
+        <button class="zk-chip" aria-pressed="${zkFlag === 'low'}" data-zflag="low">Ocena &lt; 3,5/5 (${lowCount})</button>
+        <button class="zk-chip" aria-pressed="${zkUnbought}" data-zunb="1">Tylko niekupione</button>
+      </div>
+    </div>
+    <div class="zk-act-row">
+      <div class="zk-stat" role="status" style="margin:0"><span>${filtered.length} ${plural(filtered.length,'pozycja','pozycje','pozycji')} · ${zl.format(filtSum)}</span></div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="bd-toast" id="zk-toast" role="status" aria-live="polite"></span>
+        <button class="btn-quiet" type="button" id="zk-export"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj zamówienie</button>
+      </div>
+    </div>
+    <div class="zk-list">${itemsHtml}</div>
+  `;
+
+  function updateZkRealBar() {
+    const rb = $('#zk-real-bar'); if (!rb) return;
+    let planB = 0, realB = 0;
+    for (const x of allItems) {
+      if (!zkBought[x.id]) continue;
+      planB += x.sum;
+      const a = zkActual[x.id];
+      realB += (a && Number.isFinite(+a.v)) ? +a.v : x.sum;
+    }
+    const diff = Math.round((realB - planB) * 100) / 100;
+    const bdg = !boughtCount ? '<span class="badge neu">Odhacz pozycję, aby wpisać kwotę z paragonu</span>'
+      : diff < 0 ? `<span class="badge ok">Oszczędność: −${zl.format(Math.abs(diff))}</span>`
+      : diff > 0 ? `<span class="badge bad">Ponad plan: +${zl.format(diff)}</span>`
+      : '<span class="badge neu">Bilans zakupów: zgodnie z planem</span>';
+    rb.innerHTML = `<span>Plan dla odhaczonych: <b>${zl.format(planB)}</b> · Wydane realnie: <b>${zl.format(realB)}</b></span>${bdg}`;
+  }
+  updateZkRealBar();
+  box.oninput = e => {
+    const pi = e.target.closest('[data-zpay]');
+    if (!pi) return;
+    const id = pi.dataset.zpay, plan = parseFloat(pi.dataset.zplan) || 0;
+    const raw = pi.value.trim().replace(',', '.');
+    const num = parseFloat(raw);
+    const dEl = document.getElementById('zk-pd-' + id);
+    if (raw === '' || !Number.isFinite(num) || num < 0) {
+      delete zkActual[id];
+      if (dEl) dEl.innerHTML = '';
+    } else {
+      zkActual[id] = { v: Math.round(num * 100) / 100, p: plan };
+      const df = Math.round((num - plan) * 100) / 100;
+      if (dEl) dEl.innerHTML = df <= 0 ? `<span class="badge ok">Oszczędność: −${zl.format(Math.abs(df))}</span>` : `<span class="badge bad">Ponad plan: +${zl.format(df)}</span>`;
+    }
+    saveActual();
+    updateZkRealBar();
+  };
+  const inp = $('#zk-q');
+  if (inp) {
+    inp.oninput = e => {
+      zkQuery = e.target.value;
+      clearTimeout(zkTimer);
+      zkTimer = setTimeout(() => {
+        const pos = inp.selectionStart;
+        renderZakupy();
+        const ni = $('#zk-q');
+        if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (er) {} }
+      }, 140);
+    };
+  }
+  box.onclick = async e => {
+    const stB = e.target.closest('[data-zst]'); if (stB) { zkStyle = stB.dataset.zst; localStorage.setItem('av-zk-style', zkStyle); zkStage = 0; zkShop = 'all'; zkFlag = ''; renderZakupy(); return; }
+    const pkB = e.target.closest('[data-zpkg]'); if (pkB) { zkPkg = pkB.dataset.zpkg; localStorage.setItem('av-zk-pkg', zkPkg); renderZakupy(); return; }
+    const stgB = e.target.closest('[data-zstage]'); if (stgB) { zkStage = +stgB.dataset.zstage; renderZakupy(); return; }
+    const shB = e.target.closest('[data-zshop]'); if (shB) { zkShop = shB.dataset.zshop; renderZakupy(); return; }
+    const flB = e.target.closest('[data-zflag]'); if (flB) { zkFlag = zkFlag === flB.dataset.zflag ? '' : flB.dataset.zflag; renderZakupy(); return; }
+    const unB = e.target.closest('[data-zunb]'); if (unB) { zkUnbought = !zkUnbought; renderZakupy(); return; }
+    if (e.target.closest('#zk-room-x')) { zkRoom = ''; history.replaceState(null, '', '#/zakupy'); renderZakupy(); return; }
+    const chk = e.target.closest('[data-zchk]'); if (chk) { const id = chk.dataset.zchk; if (zkBought[id]) delete zkBought[id]; else zkBought[id] = true; saveBought(); renderZakupy(); return; }
+    if (e.target.closest('#zk-clear')) { for (const x of allItems) delete zkBought[x.id]; saveBought(); renderZakupy(); return; }
+    if (e.target.closest('#zk-export')) {
+      const toOrder = filtered.filter(x => !zkBought[x.id]);
+      const ordSum = toOrder.reduce((a, x) => a + x.sum, 0);
+      const lines = [`Zamówienie (${S.name}${zkRoom ? ', pokój ' + zkRoom : ''}${zkStage ? ', Etap ' + zkStage : ''}${zkShop !== 'all' ? ', ' + zkShop : ''}) — ${toOrder.length} poz., ${zl.format(ordSum)}:`];
+      for (const x of toOrder) {
+        lines.push(`- [${x.shopGroup} | Etap ${x.stage}] ${x.product}${x.sku && !x.swapped ? ' (SKU ' + x.sku + ')' : ''} | ${x.qty} ${x.unit} × ${zl.format(x.price)} = ${zl.format(x.sum)}${x.url ? ' | ' + x.url : ''}`);
+      }
+      const ok = await copyTextWithFallback(lines.join('\n'));
+      const t = $('#zk-toast');
+      if (t) { t.textContent = ok ? `Skopiowano ${toOrder.length} poz.` : 'Nie udało się skopiować.'; clearTimeout(renderZakupy.t); renderZakupy.t = setTimeout(() => { if ($('#zk-toast')) $('#zk-toast').textContent = ''; }, 3500); }
+    }
+  };
+}
+
+// ---------- budowa i wykonawczy (Fala 3: przepływy 4 etapów + porównywarka ofert ekip A-E)
+let BD = null, bdPrio = 'ALL';
+const loadMeas = () => { try { return JSON.parse(localStorage.getItem('av-bd-meas') || '{}') || {}; } catch (e) { return {}; } };
+let bdMeas = loadMeas();
+const saveMeas = () => { try { localStorage.setItem('av-bd-meas', JSON.stringify(bdMeas)); } catch (e) {} };
+const loadQuotes = () => { try { return JSON.parse(localStorage.getItem('av-bd-quotes') || '{}') || {}; } catch (e) { return {}; } };
+let bdQuotes = loadQuotes();
+const saveQuotes = () => { try { localStorage.setItem('av-bd-quotes', JSON.stringify(bdQuotes)); } catch (e) {} };
+
+const parsePlNum = s => {
+  const clean = String(s || '').replace(/\s+/g, '').replace(',', '.');
+  const v = parseFloat(clean);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+};
+
+const STAGE_CASHFLOW = [
+  { n: 1, title: 'Tynki, GK, malowanie', sum: 8343, count: 16, note: 'Zamówić 1–2 tyg. przed startem ekipy A (farby, grunty, profile, płyty GK).' },
+  { n: 2, title: 'Podłogi, płytki, łazienki', sum: 55055, count: 29, note: 'Deska Barlinek i płytki wielkoformatowe: 3–4 tyg. wyprzedzenia; pomiar CM posadzki.' },
+  { n: 3, title: 'Biały montaż, drzwi, schody, AGD', sum: 87727, count: 69, note: 'Drzwi ukryte PD11 (po pomiarze Q5a), wanna/armatura i schody: 4–6 tyg. wyprzedzenia.' },
+  { n: 4, title: 'Oświetlenie, meble, tekstylia', sum: 52525, count: 113, note: 'Zamawiać po malowaniu i posadzkach; kuchnia na wymiar osobno (ok. 50 tys. zł).' },
+];
+const BASE_RESERVE = 99242; // 550 000 - 450 758 zł (Mój styl z kuchnią 50 tys. zł)
+
+async function ensureBd() {
+  if (BD) return BD;
+  const r = await fetch('data/budowa-app.json', {cache:'no-cache'});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  BD = await r.json();
+  return BD;
+}
+
+function formatMeasurementsText() {
+  if (!BD) return '';
+  const lines = ['Karta pomiarów na budowie (wg oryginalnego projektu, lustro):'];
+  for (const m of BD.measurements) {
+    const val = (bdMeas[m.code] || '').trim();
+    lines.push(`- [${m.code} | ${m.prio}] ${m.title}: ${val || '— (do zmierzenia)'}`);
+  }
+  return lines.join('\n');
+}
+
+async function copyMeasurements() {
+  const ok = await copyTextWithFallback(formatMeasurementsText());
+  const t = $('#bd-toast');
+  if (t) {
+    t.textContent = ok ? 'Skopiowano wyniki pomiarów do schowka.' : 'Zaznacz i skopiuj tekst ręcznie.';
+    clearTimeout(copyMeasurements.t);
+    copyMeasurements.t = setTimeout(() => { if ($('#bd-toast')) $('#bd-toast').textContent = ''; }, 3500);
+  }
+}
+
+function computeQuotesSummary() {
+  if (!BD) return { entered: 0, selTotal: 0, projTotal: 0, delta: 0, reserve: BASE_RESERVE };
+  let entered = 0, selTotal = 0, projTotal = 0;
+  for (const tr of BD.trades || []) {
+    const q = bdQuotes[tr.code] || {};
+    const sel = parsePlNum(q.sel);
+    if (sel > 0) { entered++; selTotal += sel; projTotal += sel; }
+    else { projTotal += tr.subtotal; }
+  }
+  const delta = Math.round((projTotal - BD.grandLabor) * 100) / 100;
+  const reserve = Math.round(BASE_RESERVE - delta);
+  return { entered, selTotal, projTotal, delta, reserve };
+}
+
+function updateQuoteUI() {
+  if (!BD) return;
+  const qs = computeQuotesSummary();
+  const sumEl = $('#bd-qsum-txt');
+  if (sumEl) {
+    const dStr = qs.delta === 0 ? 'bez zmian' : (qs.delta < 0 ? `taniej o ${zl0.format(Math.abs(qs.delta))}` : `drożej o ${zl0.format(qs.delta)}`);
+    const dCls = qs.delta <= 0 ? 'ok' : 'bad';
+    sumEl.innerHTML = `
+      <div class="bd-qsum-row"><b>Porównanie ofert ekip A–E (${qs.entered} / 5 branż z wyceną)</b><span class="badge ${dCls}">${dStr} vs Oleba 2027</span></div>
+      <div class="bd-qsum-row" style="font-size:14px;color:var(--text-2)"><span>Prognozowana robocizna A–E: <b style="color:var(--text);font-variant-numeric:tabular-nums">${zl0.format(qs.projTotal)}</b> (orientacja: ${zl0.format(BD.grandLabor)})</span><span>Rezerwa w budżecie 550 tys.: <b style="color:var(--text);font-variant-numeric:tabular-nums">${zl0.format(qs.reserve)}</b></span></div>`;
+  }
+  for (const tr of BD.trades || []) {
+    const q = bdQuotes[tr.code] || {};
+    const sel = parsePlNum(q.sel);
+    const badge = $('#bd-qdiff-' + tr.code);
+    if (!badge) continue;
+    if (sel > 0) {
+      const diff = sel - tr.subtotal;
+      badge.className = 'badge ' + (diff <= 0 ? 'ok' : 'bad');
+      badge.textContent = diff <= 0 ? `Taniej o ${zl0.format(Math.abs(diff))} vs orient.` : `Drożej o ${zl0.format(diff)} vs orient.`;
+    } else {
+      badge.className = 'badge neu';
+      badge.textContent = 'Wpisz wybraną ofertę, aby porównać';
+    }
+  }
+}
+
+
+const PHASES = [
+  { id: 'f1', title: 'Faza 1 (tyg. 1–2): Stan deweloperski, odbiór i pomiary Q1–Q5 / K1–K3', wStart: 0, wEnd: 2, ordOffsetW: -2, stage: 1, desc: 'Odbiór od GW, pomiary dalmierzem (ścianka 6 cm PD11, HST, schody, skosy), zamówienie materiałów Etap 1 i stolarki (wyprzedzenie 4–6 tyg.).' },
+  { id: 'f2', title: 'Faza 2 (tyg. 3–7): Ekipa A — gładzie, zabudowy GK, sufity i malowanie bazowe', wStart: 2, wEnd: 7, ordOffsetW: 3, stage: 2, desc: 'Zabudowy GK (wnęka LED Z2, maskownica PAX), gładzie przy świetle bocznym, gruntowanie. Zamówić płytki i deskę Barlinek (Etap 2) min. 4 tyg. wcześniej.' },
+  { id: 'f3', title: 'Faza 3 (tyg. 8–12): Ekipy B i C — łazienki, płytki i podłogi drewniane', wStart: 7, wEnd: 12, ordOffsetW: 8, stage: 3, desc: 'Hydroizolacja łazienek (odbiór O3), płytki 60×120, biały montaż podtynkowy, klejenie deski po pomiarze CM. Zamówić drzwi, schody i oświetlenie (Etap 3).' },
+  { id: 'f4', title: 'Faza 4 (tyg. 13–16): Ekipy D i E — drzwi, schody, elektryka i poprawki', wStart: 12, wEnd: 16, ordOffsetW: 13, stage: 4, desc: 'Montaż drzwi ukrytych i bezprzylgowych, okładziny schodów + balustrad ESG/RAL 9005, biały montaż elektryczny i LED. Zamówić AGD i meble (Etap 4).' },
+  { id: 'f5', title: 'Faza 5 (tyg. 17–20): Montaż kuchni na wymiar, mebli, tekstyliów i odbiór', wStart: 16, wEnd: 20, ordOffsetW: 10, stage: 4, desc: 'Montaż kuchni na wymiar (zamówić 6 tyg. wcześniej), szaf PAX, mebli ruchomych, zasłon i końcowe odbiory z protokołami RCD.' },
+];
+function addDaysStr(iso, days) {
+  const parts = String(iso || '2027-03-01').split('-').map(Number);
+  const dt = new Date(Date.UTC(parts[0] || 2027, (parts[1] || 3) - 1, (parts[2] || 1) + days));
+  const dd = String(dt.getUTCDate()).padStart(2, '0'), mm = String(dt.getUTCMonth() + 1).padStart(2, '0'), yy = dt.getUTCFullYear();
+  return `${dd}.${mm}.${yy}`;
+}
+function renderTimelineHtml() {
+  const doneN = PHASES.filter(p => bdSched.done[p.id]).length;
+  const rows = PHASES.map(p => {
+    const on = !!bdSched.done[p.id];
+    const d1 = addDaysStr(bdSched.start, p.wStart * 7);
+    const d2 = addDaysStr(bdSched.start, p.wEnd * 7 - 1);
+    const dOrd = addDaysStr(bdSched.start, p.ordOffsetW * 7);
+    return `<article class="bd-phase${on ? ' done' : ''}">
+      <button class="zk-chk" type="button" aria-pressed="${on}" aria-label="Oznacz fazę jako ukończoną: ${esc(p.title)}" data-phchk="${p.id}"><span class="zk-box">${on ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}</span></button>
+      <div class="bd-ph-body">
+        <div class="bd-ph-head"><span class="bd-ph-t">${esc(p.title)}</span><span class="bd-ph-dates">${d1} – ${d2}</span></div>
+        <p class="bd-ph-desc">${esc(p.desc)}</p>
+        <div class="bd-ph-foot">
+          <span class="badge warn">Zamów najpóźniej do: ${dOrd}</span>
+          <a class="btn-quiet" href="#/zakupy?stage=${p.stage}">Przejdź do zakupów: Etap ${p.stage}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  return `
+    <h2>Harmonogram realizacji i terminy zamówień</h2>
+    <div class="bd-sched-bar">
+      <div class="bd-sched-in">
+        <label for="bd-start">Data startu prac wykończeniowych</label>
+        <input class="zk-input" id="bd-start" type="date" value="${esc(bdSched.start)}">
+      </div>
+      <span class="tag" id="bd-sched-st">Ukończono ${doneN} / ${PHASES.length} faz</span>
+    </div>
+    <div class="bd-tl" id="bd-tl">${rows}</div>`;
+}
+
+
+const ODBIOR_ITEMS = [
+  { id: 'o1', title: '1. Pionowość ścian, kąty 90° (kuchnia, łazienki) i brak pęknięć tynków' },
+  { id: 'o2', title: '2. Równość i poziom wylewek (pod ogrzewanie podłogowe i wielki format 60×120)' },
+  { id: 'o3', title: '3. Okna przesuwne HST 326/230 i 300/230 (szczelność, płynność jazdy, brak rys na szybach)' },
+  { id: 'o4', title: '4. Pozostała stolarka okienna, parapety, progi i drzwi wejściowe' },
+  { id: 'o5', title: '5. Drożność wentylacji / rekuperacji i brak mostków przy przepustach' },
+  { id: 'o6', title: '6. Rozdzielnica elektryczna, protokół pomiarów, RCD i uziemienie' },
+  { id: 'o7', title: '7. Próba ciśnieniowa instalacji wod-kan i pętli ogrzewania podłogowego' },
+  { id: 'o8', title: '8. Ścianka spiżarni (PD11 — weryfikacja grubości 6 cm pod kasetę drzwi ukrytych)' },
+  { id: 'o9', title: '9. Klatka schodowa — geometria stopni (wg projektu 16×18,5×27) i wysokość przejścia' },
+  { id: 'o10', title: '10. Poddasze — wysokość w świetle (276 cm) i ścianka kolankowa (144 cm), szczelność dachu i okien połaciowych' },
+];
+function renderOdbiorHtml() {
+  const checked = ODBIOR_ITEMS.filter(o => (bdOdbior[o.id] || {}).st).length;
+  const errs = ODBIOR_ITEMS.filter(o => (bdOdbior[o.id] || {}).st === 'err').length;
+  const rows = ODBIOR_ITEMS.map(o => {
+    const cur = bdOdbior[o.id] || {};
+    const st = cur.st || '';
+    return `<div class="odb-row${st ? ' ' + st : ''}">
+      <div class="odb-top">
+        <span class="odb-t">${esc(o.title)}</span>
+        <div class="odb-btns" role="group" aria-label="Ocena: ${esc(o.title)}">
+          <button type="button" class="odb-btn ok" data-odb-id="${o.id}" data-odb-st="ok" aria-pressed="${st === 'ok'}">OK</button>
+          <button type="button" class="odb-btn err" data-odb-id="${o.id}" data-odb-st="err" aria-pressed="${st === 'err'}">Usterka</button>
+        </div>
+      </div>
+      <label class="sr" for="odb-in-${o.id}">Opis usterki: ${esc(o.title)}</label>
+      <input class="zk-input" id="odb-in-${o.id}" type="text" autocomplete="off" data-odb-txt="${o.id}" placeholder="Opis usterki do protokołu (opcjonalnie)…" value="${esc(cur.txt || '')}">
+    </div>`;
+  }).join('');
+  return `<details class="panel odb-panel" id="bd-odbior-box">
+    <summary><span>Odbiór techniczny od GW (checklista i protokół usterek)</span><span class="tag" id="bd-odb-stat">Sprawdzono ${checked} / ${ODBIOR_ITEMS.length} · Usterek: ${errs}</span></summary>
+    <div style="padding:0 16px 16px">
+      <div class="odb-list">${rows}</div>
+      <div class="odb-foot">
+        <span class="bd-toast" id="bd-odb-msg" role="status" aria-live="polite"></span>
+        <button type="button" class="btn primary" id="bd-odb-copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="margin-right:6px;vertical-align:-2px"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj protokół usterek dla GW</button>
+      </div>
+    </div>
+  </details>`;
+}
+function formatOdbiorReport() {
+  const lines = ['Protokół odbioru technicznego stanu deweloperskiego — lista usterek i uwag:'];
+  let nErr = 0;
+  for (const o of ODBIOR_ITEMS) {
+    const cur = bdOdbior[o.id] || {};
+    if (cur.st === 'err' || (cur.txt || '').trim()) {
+      nErr++;
+      lines.push(`- [${cur.st === 'err' ? 'USTERKA' : (cur.st === 'ok' ? 'OK z uwagą' : 'UWAGA')}] ${o.title}${(cur.txt || '').trim() ? ' — ' + cur.txt.trim() : ''}`);
+    }
+  }
+  if (!nErr) lines.push('- Brak wpisanych usterek.');
+  return lines.join('\n');
+}
+
+function renderBudowa() {
+  const box = $('#bd-body'); if (!box) return;
+  if (!BD) {
+    box.innerHTML = '<p class="empty">Wczytuję kartę pomiarów i zakres prac…</p>';
+    ensureBd().then(() => { if (view === 'budowa') renderBudowa(); }).catch(() => {
+      box.innerHTML = '<p class="empty">Nie udało się wczytać danych (data/budowa-app.json). Odśwież stronę.</p>';
+    });
+    return;
+  }
+  const ms = BD.measurements || [];
+  const filled = ms.filter(m => (bdMeas[m.code] || '').trim()).length;
+  const shown = bdPrio === 'ALL' ? ms : ms.filter(m => m.prio === bdPrio);
+  const prioCls = p => p === 'KRYTYCZNE' ? 'bad' : (p === 'WAŻNE' ? 'warn' : 'ok');
+
+  const prioChips = [
+    ['ALL', `Wszystkie (${ms.length})`],
+    ['KRYTYCZNE', `Krytyczne (${ms.filter(m => m.prio === 'KRYTYCZNE').length})`],
+    ['WAŻNE', `Ważne (${ms.filter(m => m.prio === 'WAŻNE').length})`],
+    ['KONTROLNE', `Kontrolne (${ms.filter(m => m.prio === 'KONTROLNE').length})`],
+  ].map(([k, l]) => `<button class="zk-chip" aria-pressed="${bdPrio === k}" data-bprio="${k}">${l}</button>`).join('');
+
+  const measHtml = shown.map(m => `
+    <article class="bd-m">
+      <div class="bd-m-head">
+        <span class="tag">${esc(m.code)}</span>
+        <span class="badge ${prioCls(m.prio)}">${esc(m.prio)}</span>
+        <span class="bd-m-title">${esc(m.title)}</span>
+      </div>
+      <p class="bd-m-what">${esc(m.what)}</p>
+      <div class="bd-m-meta">
+        <div><b>Wg projektu:</b> ${esc(m.ref)}</div>
+        <div><b>Co od tego zależy:</b> ${esc(m.dep)}</div>
+      </div>
+      <div>
+        <label for="bd-in-${esc(m.code)}">Wynik pomiaru na budowie</label>
+        <input class="zk-input" id="bd-in-${esc(m.code)}" type="text" autocomplete="off" data-bcode="${esc(m.code)}" placeholder="${esc(m.ph)}" value="${esc(bdMeas[m.code] || '')}">
+      </div>
+    </article>`).join('');
+
+  const stagesHtml = STAGE_CASHFLOW.map(s => `
+    <article class="bd-stg">
+      <div class="bd-stg-top"><span class="tag">Etap ${s.n}</span><span class="bd-stg-sum">${zl0.format(s.sum)}</span></div>
+      <div class="bd-stg-t">${esc(s.title)} (${s.count} poz.)</div>
+      <p class="bd-stg-note">${esc(s.note)}</p>
+    </article>`).join('');
+
+  const tradesHtml = (BD.trades || []).map(tr => {
+const q = bdQuotes[tr.code] || {};
+    return `
+    <details class="bd-trade">
+      <summary>
+        <span class="bd-trade-l">
+          <span class="bd-trade-code">${esc(tr.code)}</span>
+          <span class="bd-trade-t">${esc(tr.title)}</span>
+        </span>
+        <span class="bd-trade-r">${zl0.format(tr.subtotal)}</span>
+      </summary>
+      <div class="bd-trade-body">
+        <div class="bd-qbox">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+            <b style="font-size:14px;font-weight:500">Porównywarka ofert ekip — branża ${esc(tr.code)}</b>
+            <span class="badge neu" id="bd-qdiff-${esc(tr.code)}">Wpisz wybraną ofertę, aby porównać</span>
+          </div>
+          <div class="bd-qgrid">
+            <div class="bd-qfield"><label for="bd-q-${esc(tr.code)}-e1">Ekipa 1 [zł]</label><input class="zk-input" id="bd-q-${esc(tr.code)}-e1" type="text" inputmode="decimal" autocomplete="off" data-qtr="${esc(tr.code)}" data-qf="e1" placeholder="np. ${Math.round(tr.subtotal)}" value="${esc(q.e1 || '')}"></div>
+            <div class="bd-qfield"><label for="bd-q-${esc(tr.code)}-e2">Ekipa 2 [zł]</label><input class="zk-input" id="bd-q-${esc(tr.code)}-e2" type="text" inputmode="decimal" autocomplete="off" data-qtr="${esc(tr.code)}" data-qf="e2" placeholder="np. ${Math.round(tr.subtotal * 0.95)}" value="${esc(q.e2 || '')}"></div>
+            <div class="bd-qfield"><label for="bd-q-${esc(tr.code)}-sel">Wybrana kwota [zł]</label><input class="zk-input" id="bd-q-${esc(tr.code)}-sel" type="text" inputmode="decimal" autocomplete="off" data-qtr="${esc(tr.code)}" data-qf="sel" placeholder="kwota do budżetu" value="${esc(q.sel || '')}"></div>
+          </div>
+        </div>
+        <div class="tbl-scroll" style="margin-top:10px">
+          <table class="ftab">
+            <thead><tr><th>Zakres</th><th>Strefa</th><th style="text-align:right">Ilość</th><th style="text-align:right">Wartość orient.</th></tr></thead>
+            <tbody>${tr.items.map(it => `<tr><td>${esc(it.name)}</td><td>${esc(it.zone)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">${it.qty} ${esc(it.unit)}</td><td style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">${zl0.format(it.total)}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:14px;font-size:14px">Warunki odbioru</h3>
+        <ul class="bd-checks">${tr.checks.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      </div>
+    </details>`;
+  }).join('');
+
+  box.innerHTML = `
+    ${renderTimelineHtml()}
+    ${renderOdbiorHtml()}
+    <h2>Karta pomiarów na budowę (Q1–Q5, K1–K3)</h2>
+    <div class="bd-bar">
+      <div>
+        <div class="zk-prog-nums" id="bd-count">Wpisano ${filled} / ${ms.length} pomiarów</div>
+        <div class="bd-toast" id="bd-toast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="bd-actions">
+        <button class="btn primary" type="button" id="bd-copy"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="margin-right:6px;vertical-align:-3px"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Kopiuj wyniki pomiarów</button>
+      </div>
+    </div>
+    <div class="zk-chips" style="margin-bottom:14px" aria-label="Filtr priorytetu">${prioChips}</div>
+    <div class="bd-list">${measHtml}</div>
+    <h2>Przepływy gotówki na 4 etapy zakupów (Mój styl)</h2>
+    <p class="lead">Razem materiały i wyposażenie w 5 sklepach: <b>203 649 zł</b> (227 pozycji; osobno kuchnia na wymiar ~50 tys. zł i robocizna).</p>
+    <div class="bd-stages">${stagesHtml}</div>
+    <h2>Zakres prac i porównywarka ofert ekip (branże A–E)</h2>
+    <p class="lead">Powierzchnia wykańczana: ${BD.areaFinished.toFixed(2).replace('.', ',')} m² (bez garażu) · Orientacyjna robocizna A–E: <b>${zl.format(BD.grandLabor)}</b>. ${esc(BD.note)}</p>
+    <div class="bd-qsum" id="bd-qsum-txt" aria-live="polite"></div>
+    <div class="bd-trades">${tradesHtml}</div>
+    ${backupPanelHtml('bd')}
+  `;
+
+  updateQuoteUI();
+  wireBackupPanel(box, 'bd', msg => { renderBudowa(); const d = $('#bd-bk'); if (d) { d.open = true; const m = $('#bd-bk-msg'); if (m) m.textContent = msg; } });
+
+  box.onchange = e => {
+    if (e.target.id === 'bd-start') {
+      if (e.target.value) { bdSched.start = e.target.value; saveSched(); renderBudowa(); }
+      return;
+    }
+    
+  };
+  box.oninput = e => {
+    const inp = e.target.closest('[data-bcode]');
+    if (inp) {
+      bdMeas[inp.dataset.bcode] = inp.value;
+      saveMeas();
+      const n = ms.filter(m => (bdMeas[m.code] || '').trim()).length;
+      if ($('#bd-count')) $('#bd-count').textContent = `Wpisano ${n} / ${ms.length} pomiarów`;
+      return;
+    }
+    const oin = e.target.closest('[data-odb-txt]');
+    if (oin) {
+      const id = oin.dataset.odbTxt;
+      bdOdbior[id] = { ...(bdOdbior[id] || {}), txt: oin.value };
+      saveOdbior();
+      return;
+    }
+    const qin = e.target.closest('[data-qtr]');
+    if (qin) {
+      const tr = qin.dataset.qtr, f = qin.dataset.qf;
+      bdQuotes[tr] = { ...(bdQuotes[tr] || {}), [f]: qin.value };
+      saveQuotes();
+      updateQuoteUI();
+    }
+  };
+  box.onclick = e => {
+    const ph = e.target.closest('[data-phchk]');
+    if (ph) {
+      const k = ph.dataset.phchk;
+      bdSched.done = bdSched.done || {};
+      if (bdSched.done[k]) delete bdSched.done[k]; else bdSched.done[k] = 1;
+      saveSched(); renderBudowa(); return;
+    }
+    const ob = e.target.closest('[data-odb-id]');
+    if (ob) {
+      const id = ob.dataset.odbId, st = ob.dataset.odbSt;
+      const cur = bdOdbior[id] || {};
+      bdOdbior[id] = { ...cur, st: cur.st === st ? '' : st };
+      saveOdbior();
+      const wasOpen = $('#bd-odbior-box')?.open;
+      renderBudowa();
+      if (wasOpen && $('#bd-odbior-box')) $('#bd-odbior-box').open = true;
+      return;
+    }
+    if (e.target.closest('#bd-odb-copy')) {
+      copyTextWithFallback(formatOdbiorReport()).then(ok => {
+        const m = $('#bd-odb-msg');
+        if (m) { m.textContent = ok ? 'Skopiowano protokół usterek.' : 'Nie udało się skopiować.'; setTimeout(() => { if ($('#bd-odb-msg')) $('#bd-odb-msg').textContent = ''; }, 3000); }
+      });
+      return;
+    }
+    const pb = e.target.closest('[data-bprio]'); if (pb) { bdPrio = pb.dataset.bprio; renderBudowa(); return; }
+    if (e.target.closest('#bd-copy')) { copyMeasurements(); }
+  };
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-print]')) return;
+  document.querySelectorAll('main section:not([hidden]) details:not(.bk-panel)').forEach(d => { d.open = true; });
+  window.print();
+});
 renderAll(); route();
 </script>
 </body>

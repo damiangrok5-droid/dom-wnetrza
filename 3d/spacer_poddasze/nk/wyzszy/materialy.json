@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu wyzszy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Barlinek Deska podłogowa Jodła Dąb Vintage 1L 110x625",
-  "sciana": "Farba Tikkurila Optiva Ceramic Super Matt [3] 9 l (baza A, do barwienia)"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

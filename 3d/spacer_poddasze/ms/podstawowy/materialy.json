@@ -15,14 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Barlinek Dąb Country jodełka (1/02 + 1/03) – pozostałe pokoje: deska prosta jak w MO",
-  "trawertyn": "Gres Trawertyn classic 60 x 120 cm 1,44 m2",
-  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l",
-  "boucle": "Narożnik OVOLI 260×160 cm kremowy, L-kształtny bouclé (z funkcją spania i pojemnikiem)",
-  "dywan": "IKEA LOHALS dywan tkany płasko, naturalny 200×300",
-  "firanka": "SILVERLÖNN Firanki, 2 szt. - beżowy/na taśmie 145x300 cm"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

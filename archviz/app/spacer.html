@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<base href="../../">
+<base href="../../site/">  <!-- kopia site/spacer.html osadzana w archviz/app: zasoby z site/ -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4EFE7">
 <meta name="robots" content="noindex">
@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="assets/vendor/psv/markers-plugin.css">
 <script>/* archviz HQ: style z wypieczoną mapą światła 4096 (app/walk3d/hq.json) podmieniają ścieżki 3d/spacer/<styl>/ */
 (()=>{const of=window.fetch.bind(window);let hq=null;
-const getHq=()=>hq||(hq=of('archviz/app/walk3d/hq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const getHq=()=>hq||(hq=of('../archviz/app/walk3d/hq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
 window.fetch=async(u,o)=>{const url=String(u);if(!/data\/spacer\.json/.test(url))return of(u,o);
  const [r,h]=await Promise.all([of(u,o),getHq()]);if(!h||!h.style||!h.style.length)return r;
- let t=await r.text();for(const st of h.style){t=t.split('3d/spacer/'+st+'/').join('archviz/app/walk3d/'+st+'/');for(const v of ['wyzszy','premium'])t=t.split('archviz/app/walk3d/'+st+'/'+v+'/').join('3d/spacer/'+st+'/'+v+'/');}
+ let t=await r.text();for(const st of h.style){t=t.split('3d/spacer/'+st+'/').join('../archviz/app/walk3d/'+st+'/');for(const v of ['wyzszy','premium'])t=t.split('../archviz/app/walk3d/'+st+'/'+v+'/').join('3d/spacer/'+st+'/'+v+'/');}
  return new Response(t,{status:200,headers:{'Content-Type':'application/json'}});};})();
 </script>
 <script type="importmap">
@@ -87,6 +87,59 @@ body.sp main{max-width:1180px;padding:10px 12px 12px}
  #segRoom button{flex:0 0 auto}
 }
 .sp-ctl select:active{opacity:.8}
+
+/* ---------- Fala 2: iPhone 1-rzędowy pasek iOS glass + dolny arkusz wyboru (odzysk ~90 px pola 3D) */
+.sp-mbar{display:none}
+.sp-sheet-bg{position:fixed;inset:0;z-index:80;background:rgba(18,17,16,.44);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.sp-sheet-bg.on{opacity:1;pointer-events:auto}
+.sp-sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;max-height:82dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card,#fdfbf8);color:var(--ink,#1f1b16);box-shadow:0 -12px 32px rgba(0,0,0,.22);border-top:1px solid var(--gl-line);transform:translateY(104%);transition:transform .24s cubic-bezier(.22,1,.36,1)}
+@supports (backdrop-filter:blur(12px)){.sp-sheet{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}}
+.sp-sheet.on{transform:translateY(0)}
+.sp-sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sp-sheet-hd h2{margin:0;font-size:17px;font-weight:600}
+.sp-sheet-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line,rgba(31,27,22,.16));background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.sp-sheet-x:active{opacity:.7}
+.sp-sheet-sec{margin:0 0 14px}
+.sp-sheet-lbl{font-size:13px;font-weight:500;color:var(--mut,#635a50);margin:0 0 8px}
+.sp-sheet-grid{display:flex;flex-wrap:wrap;gap:8px}
+.sp-sheet-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line,rgba(31,27,22,.16));background:var(--card,#fff);color:inherit;font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;gap:6px}
+.sp-sheet-btn.on{background:#7a4e2a;color:#fff;border-color:#7a4e2a;font-weight:600}
+.sp-sheet-btn:disabled{opacity:.4;cursor:default}
+.sp-sheet-btn:active{transform:scale(.97)}
+@media (prefers-color-scheme:dark){
+  .sp-sheet{background:rgba(28,26,24,.94);color:#f4efe7;border-top-color:rgba(255,255,255,.14)}
+  .sp-mbar{background:rgba(36,32,28,.82);border-color:rgba(255,255,255,.16);color:#f4efe7}
+  .m-mode{background:rgba(255,255,255,.10)}
+  .m-mode button{color:#d8d0c4}
+  .m-mode button.on{background:#e6c19b;color:#1f1b16}
+  .sp-sheet-lbl{color:#b3ab9f}
+  .sp-sheet-btn{background:rgba(44,40,36,.9);border-color:rgba(255,255,255,.14);color:#f4efe7}
+  .sp-sheet-btn.on{background:#e6c19b;color:#1f1b16;border-color:#e6c19b}
+}
+@media (max-width:640px){
+  body.sp main{padding:calc(6px + env(safe-area-inset-top)) 8px 8px!important}
+  .sp-ctl{display:none!important}
+  .sp-mbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:4px 6px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border:1px solid var(--gl-line);box-shadow:0 4px 14px rgba(43,39,35,.12)}
+  .m-pick{flex:1;min-width:0;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;touch-action:manipulation;text-align:left}
+  .m-pick:active{opacity:.72}
+  .m-pick-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-pick-sub{font-weight:400;opacity:.75}
+  .m-pick svg{flex:none;width:18px;height:18px}
+  .m-mode{flex:none;padding:2px}
+  .m-mode button{min-height:44px;padding:0 10px;font-size:13px}
+  .stage{height:calc(100dvh - var(--st,66px) - 10px);min-height:420px}
+}
+
+@media (prefers-color-scheme:dark){
+  body.sp{background:#121110;color:#f4efe7}
+  .sp-mbar{background:rgba(36,32,28,.86)!important;border-color:rgba(255,255,255,.16)!important;color:#f4efe7!important}
+  .m-pick{color:#f4efe7}
+  .m-mode{background:rgba(255,255,255,.10)}
+  .m-mode button{color:#d8d0c4}
+  .m-mode button.on{background:#e6c19b;color:#1f1b16}
+}
+@media (prefers-reduced-motion:reduce){.sp-sheet,.sp-sheet-bg{transition:none}}
+
 </style>
 <style>/* tryb osadzony w aplikacji archviz */
 header.top,.sp-note,#selWar{display:none!important}   /* aplikacja: tylko wariant podstawowy (mapa HQ wypieczona dla niego) */
@@ -107,6 +160,25 @@ main{max-width:none!important;margin:0!important;padding:8px!important}
   </nav>
 </header>
 <main>
+  <div class="sp-mbar" role="group" aria-label="Sterowanie spacerem">
+    <button type="button" class="m-pick" id="mPickBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Wybierz pokój, piętro i styl">
+      <span class="m-pick-tx"><span id="mPickRoom">Salon</span> <span class="m-pick-sub" id="mPickSub">· Parter</span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="seg m-mode" id="mMode" role="group" aria-label="Tryb widoku">
+      <button type="button" data-m="pano" class="on">360°</button><button type="button" data-m="walk">Spacer</button>
+    </div>
+  </div>
+  <div class="sp-sheet-bg" id="spSheetBg" hidden></div>
+  <div class="sp-sheet" id="spSheet" role="dialog" aria-modal="true" aria-label="Wybierz pokój, piętro i styl" hidden>
+    <div class="sp-sheet-hd">
+      <h2>Wybór widoku</h2>
+      <button type="button" class="sp-sheet-x" id="spSheetX" aria-label="Zamknij wybór"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="sp-sheet-sec" id="mSecFloor"><p class="sp-sheet-lbl">Piętro</p><div class="sp-sheet-grid" id="mFloorGrid"></div></div>
+    <div class="sp-sheet-sec"><p class="sp-sheet-lbl">Pomieszczenie</p><div class="sp-sheet-grid" id="mRoomGrid"></div></div>
+    <div class="sp-sheet-sec"><p class="sp-sheet-lbl">Styl wnętrz</p><div class="sp-sheet-grid" id="mStyleGrid"></div></div>
+  </div>
   <div class="sp-ctl" role="group" aria-label="Wybór wizualizacji">
     <select id="selStyl" aria-label="Styl"></select>
     <select id="selWar" aria-label="Wariant wykończenia"></select>
@@ -121,8 +193,8 @@ main{max-width:none!important;margin:0!important;padding:8px!important}
     <div id="walk" hidden></div>
     <div class="wm g">wizualizacja nastrojowa (3D), nie 1:1</div>
     <div class="tools">
-      <button class="g" id="bGyro" aria-label="Żyroskop" title="Rozglądaj się, obracając telefon" hidden>🧭</button>
-      <button class="g" id="bFs" aria-label="Pełny ekran" title="Pełny ekran">⤢</button>
+      <button class="g" id="bGyro" aria-label="Żyroskop" title="Rozglądaj się, obracając telefon" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></button>
+      <button class="g" id="bFs" aria-label="Pełny ekran" title="Pełny ekran"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
     <div class="hint g" id="hint"></div>
     <div class="plan g" id="plan" title="Rzut – dotknij punktu, aby się przenieść"></div>
@@ -155,7 +227,7 @@ const ATTIC_STYLES = new Set(['cm','il','ja','mo','nk','sk']);   // staging publ
 const QP = () => (q.get('qa') === '1' && q.get('pod') === '1') || ATTIC_STYLES.has(st.styl);
 const OLDPOD = () => !!st.m?.poddasze?.style?.[st.styl]?.glb;   // 11.12: stare poddasze (3d/spacer_poddasze, SP3 – jak na żywo): dane z glb w manifeście poddasza
 const walkMat = () => st.fl !== 'poddasze' ? W()?.materialy : (QP() ? S()?.warianty.podstawowy?.materialy?.replace(/materialy\.json$/, 'materialy_pod_v4.json') : (OLDPOD() ? W()?.materialy : null));   // QA nowy bake (v4 tylko wariant podstawowy) lub stare poddasze, jeśli manifest ma glb
-const walkGlb = () => st.fl === 'poddasze' ? (QP() ? S().glb.replace(/spacer\.glb$/, 'spacer_pod_v4.glb') : (st.m.poddasze?.style[st.styl]?.glb || S().glb)) : (st.war !== 'podstawowy' ? S().glb.replace('archviz/app/walk3d/', '3d/spacer/') : S().glb);   // warianty ≠ podstawowy: stary GLB (v4 wypieczone tylko dla podstawowego)
+const walkGlb = () => st.fl === 'poddasze' ? (QP() ? S().glb.replace(/spacer\.glb$/, 'spacer_pod_v4.glb') : (st.m.poddasze?.style[st.styl]?.glb || S().glb)) : (st.war !== 'podstawowy' ? S().glb.replace('../archviz/app/walk3d/', '3d/spacer/') : S().glb);   // warianty ≠ podstawowy: stary GLB (v4 wypieczone tylko dla podstawowego)
 const KAP = () => (st.fl === 'poddasze' && !QP()) ? (st.m.poddasze?.kapsula_cm || null) : null;   // SP3: [r, góra] kapsuły starego poddasza
 const SCHODY = { parter: { rect: [706, 452, 740, 544], face: -1, spawn: [770, 498] }, poddasze: { rect: [262, 452, 295, 544], face: 1, spawn: [230, 498] } };   // strefa przed biegiem (arkusz cm; kolizja bryły schodów zatrzymuje kapsułę ~x710 / ~x283), face = kierunek ruchu po x (−1 zachód, +1 wschód) wymagany do przejścia; spawn = punkt przyjścia; orientacja zachowana
 const hasPt = k => !W()?.pano || W().pano[k] || (QP() && st.mode === 'walk' && st.fl === 'poddasze');   // QA: w spacerze po poddaszu wszystkie punkty (też bez panoramy)
@@ -164,7 +236,7 @@ const loadText = t => { const e = $('#loadT'); if (e) e.textContent = t; };
 function syncFloorBtn() {   // QA staging: przycisk piętra w scenie (kciuk, prawy dół nad minimapą) – tylko tryb spaceru
   const b = $('#bFloor'); if (!b) return; const ok = QP() && st.mode === 'walk' && st.m?.poddasze?.style?.[st.styl];
   b.hidden = !ok; if (!ok) return; const up = st.fl !== 'poddasze';
-  $('#bFloorI').textContent = up ? '↑' : '↓'; $('#bFloorT').textContent = up ? 'Poddasze' : 'Parter'; b.setAttribute('aria-label', up ? 'Przejdź na poddasze' : 'Przejdź na parter');
+  $('#bFloorI').innerHTML = up ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>'; $('#bFloorT').textContent = up ? 'Poddasze' : 'Parter'; b.setAttribute('aria-label', up ? 'Przejdź na poddasze' : 'Przejdź na parter');
 }
 function syncPlanH() { const pl = $('#plan'); if (pl) document.documentElement.style.setProperty('--planh', Math.round(pl.getBoundingClientRect().height) + 'px'); }
 let floorBusy = false;
@@ -220,8 +292,65 @@ function buildControls() {
   $('#segMode [data-m=walk]').disabled = !walkMat();
   $('#segMode [data-m=walk]').title = st.fl === 'poddasze' && !walkMat() ? 'Spacer swobodny – na razie tylko parter' : '';
   $('#segMode [data-m=pano]').disabled = !Object.keys(W()?.pano || {}).length;
+  syncMobileBar();
 }
-function syncRoomSeg() { const r = PU()[st.pt].pokoj; document.querySelectorAll('#segRoom button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); $('#where').textContent = PU()[st.pt].nazwa; }
+function openSheet(on) {
+  const sh = $('#spSheet'), bg = $('#spSheetBg'), btn = $('#mPickBtn');
+  if (!sh || !bg) return;
+  if (on) {
+    sh.hidden = false; bg.hidden = false;
+    requestAnimationFrame(() => { sh.classList.add('on'); bg.classList.add('on'); });
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  } else {
+    sh.classList.remove('on'); bg.classList.remove('on');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    setTimeout(() => { if (!sh.classList.contains('on')) { sh.hidden = true; bg.hidden = true; } }, 250);
+  }
+}
+function syncMobileBar() {
+  const m = st.m; if (!m) return;
+  const names = Object.fromEntries(st.styles.map(s => [s.slug, s.name]));
+  const rCode = PU()[st.pt]?.pokoj;
+  const rName = ROOMS[rCode] || PU()[st.pt]?.nazwa || rCode || '';
+  const flName = st.fl === 'poddasze' ? 'Poddasze' : 'Parter';
+  const stName = names[S()?.slug] || S()?.nazwa || st.styl;
+  if ($('#mPickRoom')) $('#mPickRoom').textContent = rName;
+  if ($('#mPickSub')) $('#mPickSub').textContent = '· ' + flName + ' · ' + stName;
+  document.querySelectorAll('#mMode button').forEach(b => {
+    b.classList.toggle('on', b.dataset.m === st.mode);
+    if (b.dataset.m === 'walk') b.disabled = !walkMat();
+    if (b.dataset.m === 'pano') b.disabled = !Object.keys(W()?.pano || {}).length;
+  });
+  if ($('#mSecFloor')) $('#mSecFloor').hidden = !m.poddasze;
+  if ($('#mFloorGrid')) {
+    $('#mFloorGrid').innerHTML = [['parter', 'Parter'], ['poddasze', 'Poddasze']].map(([f, lbl]) => {
+      const dis = f === 'poddasze' && !m.poddasze?.style[st.styl];
+      return `<button type="button" class="sp-sheet-btn${f === st.fl ? ' on' : ''}" data-mf="${f}"${dis ? ' disabled' : ''}>${lbl}</button>`;
+    }).join('');
+  }
+  if ($('#mRoomGrid')) {
+    $('#mRoomGrid').innerHTML = F().pokoje.filter(r => Object.entries(PU()).some(([k, p]) => p.pokoj === r && hasPt(k)))
+      .map(r => `<button type="button" class="sp-sheet-btn${rCode === r ? ' on' : ''}" data-mr="${r}">${ROOMS[r] || r}</button>`).join('');
+  }
+  if ($('#mStyleGrid')) {
+    const all = st.styles.length ? st.styles.map(s => s.slug) : Object.values(m.style).map(v => v.slug);
+    const key = slug => Object.keys(m.style).find(k => m.style[k].slug === slug);
+    $('#mStyleGrid').innerHTML = all.map(slug => {
+      const k = key(slug); if (!k) return '';
+      return `<button type="button" class="sp-sheet-btn${k === st.styl ? ' on' : ''}" data-ms="${k}">${names[slug] || m.style[k]?.nazwa || slug}</button>`;
+    }).join('');
+  }
+}
+$('#mPickBtn')?.addEventListener('click', () => openSheet(true));
+$('#spSheetX')?.addEventListener('click', () => openSheet(false));
+$('#spSheetBg')?.addEventListener('click', () => openSheet(false));
+$('#mMode')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { setMode(b.dataset.m); syncMobileBar(); } });
+$('#spSheet')?.addEventListener('click', e => {
+  const fb = e.target.closest('[data-mf]'); if (fb && !fb.disabled) { openSheet(false); if (fb.dataset.mf !== st.fl) setFloor(fb.dataset.mf); return; }
+  const rb = e.target.closest('[data-mr]'); if (rb) { openSheet(false); const p = Object.entries(PU()).find(([k, p]) => p.pokoj === rb.dataset.mr && hasPt(k))?.[0]; if (p) goPoint(p, null); return; }
+  const sb = e.target.closest('[data-ms]'); if (sb) { openSheet(false); if (sb.dataset.ms !== st.styl) { st.styl = sb.dataset.ms; if (!W()) st.war = Object.keys(st.fl === 'poddasze' ? st.m.poddasze.style[st.styl]?.warianty || {} : S().warianty)[0]; buildControls(); reload(); } }
+});
+function syncRoomSeg() { const r = PU()[st.pt].pokoj; document.querySelectorAll('#segRoom button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); $('#where').textContent = PU()[st.pt].nazwa; syncMobileBar(); }
 function syncUrl() { const u = new URL(location); u.search = new URLSearchParams({ styl: S().slug, war: st.war, ...(st.fl === 'poddasze' ? { pietro: 'poddasze' } : {}), punkt: st.pt, ...(st.mode === 'walk' ? { tryb: 'spacer' } : {}) }); history.replaceState(null, '', u); }
 // F1e: przełączenie piętra (poddasze: tylko 360°, więc tryb spaceru wraca do panoram)
 async function setFloor(fl) {
@@ -348,7 +477,7 @@ async function setMode(m) {
   if (m === 'walk' && !walkMat()) m = 'pano';
   st.mode = m; syncUrl(); syncFloorBtn();
   if (QP() && st.fl === 'poddasze') { if (m === 'pano') st.pt = panoPt(st.pt); buildControls(); drawPlan(); syncRoomSeg(); fitStage(); }
-  document.querySelectorAll('#segMode button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  document.querySelectorAll('#segMode button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); syncMobileBar();
   $('#pano').hidden = m !== 'pano'; $('#walk').hidden = m !== 'walk'; $('#joy').hidden = m !== 'walk';
   $('#bGyro').style.display = m === 'pano' ? '' : 'none';
   if (m === 'pano') { walk?.stop(); if (gyro?.isEnabled()) gyro.stop(); await startPano(); }

@@ -3,7 +3,7 @@
  "wariant": "podstawowy",
  "lightmap": {
   "url": "lightmap_pod_v4.webp",
-  "K": 8.537339210510254,
+  "K": 8.545221328735352,
   "gamma": 2.2,
   "wb": [
    0.921,
@@ -310,6 +310,13 @@
    "kolor": "#141516",
    "szorstkosc": 0.6,
    "_v4": "nowy slot (meble 1/07, 1/08)"
+  },
+  "obraz_miasto": {
+   "map": "obraz_miasto.webp",
+   "kolor": "#ffffff",
+   "rozmiar_m": null,
+   "szorstkosc": 0.8,
+   "odbicia": 0
   },
   "P2_177233_m": {
    "kolor": "#1B1B1B",

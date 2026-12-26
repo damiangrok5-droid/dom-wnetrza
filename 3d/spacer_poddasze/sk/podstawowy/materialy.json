@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Panele podłogowe laminowane wodoodporne Classen Dąb Gaja AC5 2,158 m2",
-  "sciana": "Farba Dulux Twoja biel kryjąca 9 l"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",

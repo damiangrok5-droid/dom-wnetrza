@@ -15,10 +15,6 @@
   ]
  },
  "uwaga": "mapa światła poddasza wypieczona dla wariantu podstawowy (Cycles, odbicia światła zależą od kolorów wariantu); meble poddasza = bryły jak w panoramach",
- "zrodla": {
-  "podloga": "Barlinek Deska podłogowa Dąb Vintage 1L olej naturalny wym. 14x155x1092 mm",
-  "sciana": "Farba Śnieżka Becolour idealnie beżowy 5 l"
- },
  "sloty": {
   "podloga": {
    "map": "podloga.webp",
