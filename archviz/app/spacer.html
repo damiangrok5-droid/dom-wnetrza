@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<base href="../../site/">  <!-- kopia site/spacer.html osadzana w archviz/app: zasoby z site/ -->
+<base href="../../">  <!-- układ produkcyjny: site/ = korzeń repo (prod_layout_paths.py) -->  <!-- kopia site/spacer.html osadzana w archviz/app: zasoby z site/ -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F4EFE7">
 <meta name="robots" content="noindex">
@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="assets/vendor/psv/markers-plugin.css">
 <script>/* archviz HQ: style z wypieczoną mapą światła 4096 (app/walk3d/hq.json) podmieniają ścieżki 3d/spacer/<styl>/ */
 (()=>{const of=window.fetch.bind(window);let hq=null;
-const getHq=()=>hq||(hq=of('../archviz/app/walk3d/hq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
+const getHq=()=>hq||(hq=of('archviz/app/walk3d/hq.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
 window.fetch=async(u,o)=>{const url=String(u);if(!/data\/spacer\.json/.test(url))return of(u,o);
  const [r,h]=await Promise.all([of(u,o),getHq()]);if(!h||!h.style||!h.style.length)return r;
- let t=await r.text();for(const st of h.style){t=t.split('3d/spacer/'+st+'/').join('../archviz/app/walk3d/'+st+'/');for(const v of ['wyzszy','premium'])t=t.split('../archviz/app/walk3d/'+st+'/'+v+'/').join('3d/spacer/'+st+'/'+v+'/');}
+ let t=await r.text();for(const st of h.style){t=t.split('3d/spacer/'+st+'/').join('archviz/app/walk3d/'+st+'/');for(const v of ['wyzszy','premium'])t=t.split('archviz/app/walk3d/'+st+'/'+v+'/').join('3d/spacer/'+st+'/'+v+'/');}
  return new Response(t,{status:200,headers:{'Content-Type':'application/json'}});};})();
 </script>
 <script type="importmap">
@@ -142,7 +142,8 @@ body.sp main{max-width:1180px;padding:10px 12px 12px}
 
 </style>
 <style>/* tryb osadzony w aplikacji archviz */
-header.top,.sp-note,#selWar{display:none!important}   /* aplikacja: tylko wariant podstawowy (mapa HQ wypieczona dla niego) */
+header.top,.sp-note{display:none!important}
+/* 27.12 (2712b): przełącznik wykończenia #selWar widoczny na desktopie; na telefonie wybór wykończenia w szufladzie (#mWarGrid) */
 main{max-width:none!important;margin:0!important;padding:8px!important}
 </style>
 </head>
@@ -178,6 +179,7 @@ main{max-width:none!important;margin:0!important;padding:8px!important}
     <div class="sp-sheet-sec" id="mSecFloor"><p class="sp-sheet-lbl">Piętro</p><div class="sp-sheet-grid" id="mFloorGrid"></div></div>
     <div class="sp-sheet-sec"><p class="sp-sheet-lbl">Pomieszczenie</p><div class="sp-sheet-grid" id="mRoomGrid"></div></div>
     <div class="sp-sheet-sec"><p class="sp-sheet-lbl">Styl wnętrz</p><div class="sp-sheet-grid" id="mStyleGrid"></div></div>
+    <div class="sp-sheet-sec" id="mSecWar"><p class="sp-sheet-lbl">Wykończenie</p><div class="sp-sheet-grid" id="mWarGrid"></div></div>
   </div>
   <div class="sp-ctl" role="group" aria-label="Wybór wizualizacji">
     <select id="selStyl" aria-label="Styl"></select>
@@ -227,7 +229,7 @@ const ATTIC_STYLES = new Set(['cm','il','ja','mo','nk','sk']);   // staging publ
 const QP = () => (q.get('qa') === '1' && q.get('pod') === '1') || ATTIC_STYLES.has(st.styl);
 const OLDPOD = () => !!st.m?.poddasze?.style?.[st.styl]?.glb;   // 11.12: stare poddasze (3d/spacer_poddasze, SP3 – jak na żywo): dane z glb w manifeście poddasza
 const walkMat = () => st.fl !== 'poddasze' ? W()?.materialy : (QP() ? S()?.warianty.podstawowy?.materialy?.replace(/materialy\.json$/, 'materialy_pod_v4.json') : (OLDPOD() ? W()?.materialy : null));   // QA nowy bake (v4 tylko wariant podstawowy) lub stare poddasze, jeśli manifest ma glb
-const walkGlb = () => st.fl === 'poddasze' ? (QP() ? S().glb.replace(/spacer\.glb$/, 'spacer_pod_v4.glb') : (st.m.poddasze?.style[st.styl]?.glb || S().glb)) : (st.war !== 'podstawowy' ? S().glb.replace('../archviz/app/walk3d/', '3d/spacer/') : S().glb);   // warianty ≠ podstawowy: stary GLB (v4 wypieczone tylko dla podstawowego)
+const walkGlb = () => st.fl === 'poddasze' ? (QP() ? S().glb.replace(/spacer\.glb$/, 'spacer_pod_v4.glb') : (st.m.poddasze?.style[st.styl]?.glb || S().glb)) : (st.war !== 'podstawowy' ? S().glb.replace('archviz/app/walk3d/', '3d/spacer/') : S().glb);   // warianty ≠ podstawowy: stary GLB (v4 wypieczone tylko dla podstawowego)
 const KAP = () => (st.fl === 'poddasze' && !QP()) ? (st.m.poddasze?.kapsula_cm || null) : null;   // SP3: [r, góra] kapsuły starego poddasza
 const SCHODY = { parter: { rect: [706, 452, 740, 544], face: -1, spawn: [770, 498] }, poddasze: { rect: [262, 452, 295, 544], face: 1, spawn: [230, 498] } };   // strefa przed biegiem (arkusz cm; kolizja bryły schodów zatrzymuje kapsułę ~x710 / ~x283), face = kierunek ruchu po x (−1 zachód, +1 wschód) wymagany do przejścia; spawn = punkt przyjścia; orientacja zachowana
 const hasPt = k => !W()?.pano || W().pano[k] || (QP() && st.mode === 'walk' && st.fl === 'poddasze');   // QA: w spacerze po poddaszu wszystkie punkty (też bez panoramy)
@@ -315,7 +317,7 @@ function syncMobileBar() {
   const flName = st.fl === 'poddasze' ? 'Poddasze' : 'Parter';
   const stName = names[S()?.slug] || S()?.nazwa || st.styl;
   if ($('#mPickRoom')) $('#mPickRoom').textContent = rName;
-  if ($('#mPickSub')) $('#mPickSub').textContent = '· ' + flName + ' · ' + stName;
+  if ($('#mPickSub')) $('#mPickSub').textContent = '· ' + flName + ' · ' + stName + ' · ' + ({ podstawowy: 'Podstawowy', wyzszy: 'Wyższy', premium: 'Premium' }[st.war] || st.war);
   document.querySelectorAll('#mMode button').forEach(b => {
     b.classList.toggle('on', b.dataset.m === st.mode);
     if (b.dataset.m === 'walk') b.disabled = !walkMat();
@@ -340,6 +342,11 @@ function syncMobileBar() {
       return `<button type="button" class="sp-sheet-btn${k === st.styl ? ' on' : ''}" data-ms="${k}">${names[slug] || m.style[k]?.nazwa || slug}</button>`;
     }).join('');
   }
+  if ($('#mWarGrid')) {   // 2712b: wykończenie w szufladzie
+    const SW = (st.fl === 'poddasze' ? m.poddasze?.style[st.styl]?.warianty : S()?.warianty) || {};
+    $('#mWarGrid').innerHTML = [['podstawowy', 'Podstawowy'], ['wyzszy', 'Wyższy'], ['premium', 'Premium']].map(([k, n]) =>
+      `<button type="button" class="sp-sheet-btn${k === st.war ? ' on' : ''}" data-mw="${k}"${SW[k] ? '' : ' disabled'}>${n}${SW[k] ? '' : ' (wkrótce)'}</button>`).join('');
+  }
 }
 $('#mPickBtn')?.addEventListener('click', () => openSheet(true));
 $('#spSheetX')?.addEventListener('click', () => openSheet(false));
@@ -348,6 +355,7 @@ $('#mMode')?.addEventListener('click', e => { const b = e.target.closest('button
 $('#spSheet')?.addEventListener('click', e => {
   const fb = e.target.closest('[data-mf]'); if (fb && !fb.disabled) { openSheet(false); if (fb.dataset.mf !== st.fl) setFloor(fb.dataset.mf); return; }
   const rb = e.target.closest('[data-mr]'); if (rb) { openSheet(false); const p = Object.entries(PU()).find(([k, p]) => p.pokoj === rb.dataset.mr && hasPt(k))?.[0]; if (p) goPoint(p, null); return; }
+  const wb = e.target.closest('[data-mw]'); if (wb && !wb.disabled) { openSheet(false); if (wb.dataset.mw !== st.war) { st.war = wb.dataset.mw; buildControls(); reload(); } return; }
   const sb = e.target.closest('[data-ms]'); if (sb) { openSheet(false); if (sb.dataset.ms !== st.styl) { st.styl = sb.dataset.ms; if (!W()) st.war = Object.keys(st.fl === 'poddasze' ? st.m.poddasze.style[st.styl]?.warianty || {} : S().warianty)[0]; buildControls(); reload(); } }
 });
 function syncRoomSeg() { const r = PU()[st.pt].pokoj; document.querySelectorAll('#segRoom button').forEach(b => b.classList.toggle('on', b.dataset.r === r)); $('#where').textContent = PU()[st.pt].nazwa; syncMobileBar(); }

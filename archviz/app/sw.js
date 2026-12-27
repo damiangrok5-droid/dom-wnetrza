@@ -1,7 +1,7 @@
 /* Dom – wizualizacje: service worker (offline + szybkie otwieranie).
    Powłoka (HTML, manifest, ikony, three.js) jest zapisywana od razu. Dane aplikacji: najpierw sieć, kopia na wypadek braku połączenia.
    Obrazy, panoramy i model spaceru: zapisywane przy pierwszym użyciu (najpierw kopia, odświeżane w tle), z limitem liczby wpisów. */
-const V = 'dom-2612g';  /* 26.12 Fala 3: offline zakupy + budowa (PWA na budowę) */
+const V = 'dom-2712b';  /* 27.12 (2712b): nowa wersja cache – naprawiony spacer w aplikacji + wyraźne wykończenia Mój styl */
 const SHELL = V + '-shell', IMGS = V + '-img', BIG = V + '-big';
 const PRE = ['./', 'index.html', 'spacer.html', 'manifest.webmanifest', 'data/manifest.json', 'data/zakupy-app.json', 'data/budowa-app.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'vendor/three.module.min.js', 'vendor/three.core.min.js'];
 const LIMIT = {[IMGS]: 160, [BIG]: 40};
